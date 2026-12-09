@@ -206,6 +206,76 @@ public class ProductRepository {
         }
     }
 
+    /** Applies a signed stock adjustment and records it as one transaction. */
+    public BigDecimal adjustStock(UUID productId, BigDecimal quantityChange, UUID userId) throws SQLException {
+        if (quantityChange == null || quantityChange.compareTo(BigDecimal.ZERO) == 0) {
+            throw new IllegalArgumentException("Adjustment quantity must not be zero.");
+        }
+
+        try (Connection c = getConn()) {
+            boolean postgres = c.getMetaData().getDatabaseProductName().equalsIgnoreCase("PostgreSQL");
+            c.setAutoCommit(false);
+            try {
+                String selectSql = "SELECT stock_quantity, allow_negative_stock FROM products WHERE id = ?"
+                    + (postgres ? " FOR UPDATE" : "");
+                BigDecimal quantityBefore;
+                boolean allowNegative;
+                try (PreparedStatement ps = c.prepareStatement(selectSql)) {
+                    setUuid(ps, 1, productId, postgres);
+                    try (ResultSet rs = ps.executeQuery()) {
+                        if (!rs.next()) throw new SQLException("Product not found.");
+                        quantityBefore = rs.getBigDecimal("stock_quantity");
+                        allowNegative = rs.getBoolean("allow_negative_stock");
+                    }
+                }
+
+                BigDecimal quantityAfter = quantityBefore.add(quantityChange);
+                if (!allowNegative && quantityAfter.compareTo(BigDecimal.ZERO) < 0) {
+                    throw new IllegalArgumentException("Stock cannot be reduced below zero.");
+                }
+
+                String updateSql = "UPDATE products SET stock_quantity = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?";
+                try (PreparedStatement ps = c.prepareStatement(updateSql)) {
+                    ps.setBigDecimal(1, quantityAfter);
+                    setUuid(ps, 2, productId, postgres);
+                    if (ps.executeUpdate() != 1) throw new SQLException("Product stock was not updated.");
+                }
+
+                String movementSql = """
+                    INSERT INTO stock_movements
+                        (id, product_id, movement_type, quantity_before, quantity_change,
+                         quantity_after, created_at, created_by)
+                    VALUES (?, ?, 'ADJUSTMENT', ?, ?, ?, CURRENT_TIMESTAMP, ?)
+                    """;
+                try (PreparedStatement ps = c.prepareStatement(movementSql)) {
+                    setUuid(ps, 1, UUID.randomUUID(), postgres);
+                    setUuid(ps, 2, productId, postgres);
+                    ps.setBigDecimal(3, quantityBefore);
+                    ps.setBigDecimal(4, quantityChange);
+                    ps.setBigDecimal(5, quantityAfter);
+                    if (userId == null) ps.setNull(6, postgres ? Types.OTHER : Types.VARCHAR);
+                    else setUuid(ps, 6, userId, postgres);
+                    ps.executeUpdate();
+                }
+
+                c.commit();
+                return quantityAfter;
+            } catch (SQLException | RuntimeException e) {
+                try {
+                    c.rollback();
+                } catch (SQLException rollbackError) {
+                    e.addSuppressed(rollbackError);
+                }
+                throw e;
+            }
+        }
+    }
+
+    private void setUuid(PreparedStatement ps, int index, UUID value, boolean postgres) throws SQLException {
+        if (postgres) ps.setObject(index, value);
+        else ps.setString(index, value.toString());
+    }
+
     // ── Stats ──────────────────────────────────────────────────────────────────
 
     public int countAll()          { return countWhere("1=1"); }
