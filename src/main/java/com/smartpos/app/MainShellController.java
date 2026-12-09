@@ -1,5 +1,6 @@
 package com.smartpos.app;
 
+import com.smartpos.pos.POSController;
 import com.smartpos.security.SessionManager;
 import com.smartpos.synchronization.SyncManager;
 import com.smartpos.utilities.AppConfig;
@@ -46,6 +47,7 @@ public class MainShellController implements Initializable {
 
     private Button activeNavButton;
     private final Map<String, Node> pageCache = new HashMap<>();
+    private POSController posController;
     private static final DateTimeFormatter CLOCK_FMT = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     @Override
@@ -141,6 +143,7 @@ public class MainShellController implements Initializable {
             Node cached = pageCache.get(page);
             if (cached != null) {
                 contentArea.getChildren().setAll(cached);
+                if ("POS".equals(page) && posController != null) posController.refreshCustomers();
                 return;
             }
             String fxmlPath = "/com/smartpos/fxml/" + page + ".fxml";
@@ -149,7 +152,9 @@ public class MainShellController implements Initializable {
                 contentArea.getChildren().setAll(buildPlaceholder(page));
                 return;
             }
-            Node node = FXMLLoader.load(resource);
+            FXMLLoader loader = new FXMLLoader(resource);
+            Node node = loader.load();
+            if ("POS".equals(page)) posController = loader.getController();
             pageCache.put(page, node);
             contentArea.getChildren().setAll(node);
         } catch (Exception e) {

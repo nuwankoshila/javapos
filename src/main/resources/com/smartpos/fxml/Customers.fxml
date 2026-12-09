@@ -18,6 +18,7 @@
             <TableColumn fx:id="colPhone"    text="Phone"         prefWidth="130"/>
             <TableColumn fx:id="colEmail"    text="Email"         prefWidth="180"/>
             <TableColumn fx:id="colCity"     text="City"          prefWidth="120"/>
+            <TableColumn fx:id="colAddress"  text="Address"       prefWidth="180"/>
             <TableColumn fx:id="colLoyalty"  text="Loyalty Pts"   prefWidth="100"/>
             <TableColumn fx:id="colBalance"  text="Outstanding"   prefWidth="110"/>
             <TableColumn fx:id="colStatus"   text="Status"        prefWidth="90"/>

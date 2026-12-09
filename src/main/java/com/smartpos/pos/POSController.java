@@ -344,14 +344,46 @@ public class POSController implements Initializable {
 
     private void setupCustomerCombo() {
         if (customerCombo == null) return;
+        customerCombo.setCellFactory(list -> new ListCell<>() {
+            @Override
+            protected void updateItem(Customer customer, boolean empty) {
+                super.updateItem(customer, empty);
+                setText(empty || customer == null ? null : customerDisplayName(customer));
+            }
+        });
+        customerCombo.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(Customer customer, boolean empty) {
+                super.updateItem(customer, empty);
+                setText(empty || customer == null ? null : customerDisplayName(customer));
+            }
+        });
+        refreshCustomers();
+    }
+
+    public void refreshCustomers() {
+        if (customerCombo == null) return;
+        UUID selectedId = customerCombo.getValue() != null ? customerCombo.getValue().getId() : null;
         Task<List<Customer>> t = new Task<>() {
             @Override protected List<Customer> call() { return customerRepo.findAll(true); }
         };
         t.setOnSucceeded(e -> {
-            customerCombo.setItems(FXCollections.observableArrayList(t.getValue()));
-            if (!t.getValue().isEmpty()) customerCombo.getSelectionModel().selectFirst();
+            List<Customer> customers = t.getValue();
+            customerCombo.setItems(FXCollections.observableArrayList(customers));
+            Customer selected = customers.stream()
+                .filter(customer -> selectedId != null && selectedId.equals(customer.getId()))
+                .findFirst()
+                .orElse(null);
+            if (selected != null) customerCombo.getSelectionModel().select(selected);
+            else if (!customers.isEmpty()) customerCombo.getSelectionModel().selectFirst();
         });
         new Thread(t).start();
+    }
+
+    private String customerDisplayName(Customer customer) {
+        String name = customer.getName() != null ? customer.getName() : "";
+        String phone = customer.getPhone() != null ? customer.getPhone().trim() : "";
+        return phone.isEmpty() ? name : name + " — " + phone;
     }
 
     private void setupSuspendedCombo() {

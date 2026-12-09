@@ -13,11 +13,17 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
+import java.math.BigDecimal;
 import java.net.URL;
 import java.util.List;
 import java.util.ResourceBundle;
 
 public class CustomersController implements Initializable {
+
+    @FXML private TextField searchField;
+    @FXML private TableView<Customer> customersTable;
+    @FXML private TableColumn<Customer, String> colName, colPhone, colEmail, colCity, colAddress, colLoyalty, colBalance, colStatus;
+    @FXML private TableColumn<Customer, Void> colActions;
 
     private final CustomerRepository repo = new CustomerRepository();
     private ObservableList<Customer> all      = FXCollections.observableArrayList();
@@ -25,7 +31,40 @@ public class CustomersController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        setupTable();
+        searchField.textProperty().addListener((obs, oldValue, newValue) -> filterCustomers());
         loadCustomers();
+    }
+
+    private void setupTable() {
+        colName.setCellValueFactory(d -> new SimpleStringProperty(nvl(d.getValue().getName())));
+        colPhone.setCellValueFactory(d -> new SimpleStringProperty(nvl(d.getValue().getPhone())));
+        colEmail.setCellValueFactory(d -> new SimpleStringProperty(nvl(d.getValue().getEmail())));
+        colCity.setCellValueFactory(d -> new SimpleStringProperty(nvl(d.getValue().getCity())));
+        colAddress.setCellValueFactory(d -> new SimpleStringProperty(nvl(d.getValue().getAddress())));
+        colLoyalty.setCellValueFactory(d -> new SimpleStringProperty(String.valueOf(d.getValue().getLoyaltyPoints())));
+        colBalance.setCellValueFactory(d -> new SimpleStringProperty(
+            AppConfig.getCurrencySymbol() + " " + fmt(d.getValue().getOutstandingBalance())));
+        colStatus.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().isActive() ? "Active" : "Inactive"));
+
+        colActions.setCellFactory(col -> new TableCell<>() {
+            private final Button editButton = new Button("Edit");
+
+            {
+                editButton.setOnAction(event -> {
+                    Customer customer = getTableRow().getItem();
+                    if (customer != null) showDialog(customer);
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty || getTableRow() == null || getTableRow().getItem() == null ? null : editButton);
+            }
+        });
+
+        customersTable.setItems(filtered);
     }
 
     private void loadCustomers() {
@@ -34,9 +73,20 @@ public class CustomersController implements Initializable {
         };
         task.setOnSucceeded(e -> {
             all.setAll(task.getValue());
-            filtered.setAll(all);
+            filterCustomers();
         });
         new Thread(task).start();
+    }
+
+    private void filterCustomers() {
+        String query = searchField.getText().trim().toLowerCase();
+        filtered.setAll(all.stream()
+            .filter(customer -> query.isEmpty()
+                || nvl(customer.getName()).toLowerCase().contains(query)
+                || nvl(customer.getPhone()).toLowerCase().contains(query)
+                || nvl(customer.getEmail()).toLowerCase().contains(query)
+                || nvl(customer.getCity()).toLowerCase().contains(query))
+            .toList());
     }
 
     @FXML private void addCustomer() {
@@ -68,6 +118,10 @@ public class CustomersController implements Initializable {
         dlg.getDialogPane().setContent(g);
 
         dlg.showAndWait().filter(r -> r == ButtonType.OK).ifPresent(r -> {
+            if (name.getText().trim().isEmpty()) {
+                AppAlerts.warning("Customer name is required.");
+                return;
+            }
             Customer cu = c != null ? c : new Customer();
             cu.setName(name.getText().trim());
             cu.setPhone(phone.getText().trim());
@@ -79,4 +133,7 @@ public class CustomersController implements Initializable {
             catch (Exception ex) { AppAlerts.error("Save failed: " + ex.getMessage()); }
         });
     }
+
+    private String nvl(String value) { return value != null ? value : ""; }
+    private String fmt(BigDecimal value) { return value != null ? String.format("%,.2f", value) : "0.00"; }
 }
