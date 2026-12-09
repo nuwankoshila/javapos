@@ -229,6 +229,7 @@ public final class Models {
         }
 
         private void recalc() {
+            discountAmount = BigDecimal.ZERO;
             if (discountPct.compareTo(BigDecimal.ZERO) > 0) {
                 discountAmount = unitPrice.multiply(quantity)
                     .multiply(discountPct)

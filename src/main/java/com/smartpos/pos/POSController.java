@@ -60,6 +60,8 @@ public class POSController implements Initializable {
     private boolean       calcVisible = true;
     private int           suspendCounter = 1;
 
+    private record Totals(BigDecimal subtotal, BigDecimal discount, BigDecimal tax, BigDecimal total) {}
+
     private final Map<String, List<CartItem>> suspendedSales = new LinkedHashMap<>();
     private POSCalculator calculator;
     private long lastBarcodeKeyTime = 0;
@@ -566,20 +568,27 @@ public class POSController implements Initializable {
     // ── TOTALS ───────────────────────────────────────────────────────────────────
 
     @FXML private void recalcTotals() {
+        updateTotals(calculateTotals());
+    }
+
+    private Totals calculateTotals() {
         BigDecimal subtotal = cart.stream().map(CartItem::getSubtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
         BigDecimal discPct  = BigDecimal.ZERO;
         try { if (discountField != null) discPct = new BigDecimal(discountField.getText().trim()); } catch (Exception ignored) {}
         BigDecimal discAmt = subtotal.multiply(discPct).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
         BigDecimal after   = subtotal.subtract(discAmt);
         BigDecimal taxAmt  = after.multiply(BigDecimal.valueOf(AppConfig.getTaxRate())).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
-        BigDecimal total   = after.add(taxAmt);
+        return new Totals(subtotal, discAmt, taxAmt, after.add(taxAmt));
+    }
+
+    private void updateTotals(Totals totals) {
         String sym = AppConfig.getCurrencySymbol();
 
-        if (subtotalLabel   != null) subtotalLabel.setText(sym + " " + fmt(subtotal));
-        if (discountAmtLabel!= null) discountAmtLabel.setText("−" + sym + " " + fmt(discAmt));
-        if (taxLabel        != null) taxLabel.setText(sym + " " + fmt(taxAmt));
-        if (totalLabel      != null) totalLabel.setText(sym + " " + fmt(total));
-        if (chargeButton    != null) chargeButton.setText("✔  COMPLETE SALE  –  " + sym + " " + fmt(total));
+        if (subtotalLabel   != null) subtotalLabel.setText(sym + " " + fmt(totals.subtotal()));
+        if (discountAmtLabel!= null) discountAmtLabel.setText("−" + sym + " " + fmt(totals.discount()));
+        if (taxLabel        != null) taxLabel.setText(sym + " " + fmt(totals.tax()));
+        if (totalLabel      != null) totalLabel.setText(sym + " " + fmt(totals.total()));
+        if (chargeButton    != null) chargeButton.setText("✔  COMPLETE SALE  –  " + sym + " " + fmt(totals.total()));
         if (itemCountLabel  != null) itemCountLabel.setText(cart.size() + " item" + (cart.size() == 1 ? "" : "s"));
         calcChange();
     }
@@ -646,7 +655,9 @@ public class POSController implements Initializable {
 
     @FXML private void completeSale() {
         if (cart.isEmpty()) { AppAlerts.warning("Cart is empty. Add products first."); return; }
-        BigDecimal total = parseTotal();
+        Totals totals = calculateTotals();
+        updateTotals(totals);
+        BigDecimal total = totals.total();
         BigDecimal paid  = BigDecimal.ZERO;
         try { if (cashReceivedField != null) paid = new BigDecimal(cashReceivedField.getText().trim()); } catch (Exception ignored) {}
         if ("CASH".equals(paymentMethod) && paid.compareTo(total) < 0) {
@@ -820,10 +831,7 @@ public class POSController implements Initializable {
     // ── HELPERS ───────────────────────────────────────────────────────────────────
 
     private BigDecimal parseTotal() {
-        try {
-            String t = totalLabel != null ? totalLabel.getText().replaceAll("[^0-9.]","") : "0";
-            return new BigDecimal(t);
-        } catch (Exception e) { return BigDecimal.ZERO; }
+        return calculateTotals().total();
     }
 
     private void setVisible(javafx.scene.Node node, boolean v) {
