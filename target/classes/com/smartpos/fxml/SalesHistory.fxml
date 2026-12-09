@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartpos.sales.SalesHistoryController"
+      stylesheets="@../css/smartpos.css"
+      spacing="0">
+
+    <!-- Toolbar -->
+    <HBox style="-fx-padding:14 20; -fx-background-color:white; -fx-border-color:#DEE2E6; -fx-border-width:0 0 1 0;"
+          spacing="10" alignment="CENTER_LEFT">
+        <DatePicker fx:id="fromDatePicker" promptText="From" prefWidth="140"/>
+        <DatePicker fx:id="toDatePicker"   promptText="To"   prefWidth="140"/>
+        <ComboBox fx:id="cashierFilter"    promptText="All Cashiers" prefWidth="150"/>
+        <ComboBox fx:id="statusFilter"     prefWidth="130"/>
+        <TextField fx:id="searchField"     promptText="Search sale no..." styleClass="search-field" prefWidth="200" onKeyReleased="#onSearch"/>
+        <Button text="Today"     onAction="#filterToday"  styleClass="btn-secondary"/>
+        <Button text="This Month" onAction="#filterMonth" styleClass="btn-secondary"/>
+        <Button text="Apply"     onAction="#applyFilter"  styleClass="btn-primary"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Label fx:id="summaryLabel" text="" style="-fx-font-size:13px; -fx-text-fill:#7F8C8D;"/>
+        <Button text="⬇  Export" onAction="#exportSales" styleClass="btn-secondary"/>
+    </HBox>
+
+    <!-- Summary row -->
+    <HBox spacing="1" style="-fx-background-color:#F0F4F8;">
+        <VBox style="-fx-background-color:white;-fx-padding:10 20;-fx-border-color:#DEE2E6;-fx-border-width:0 1 1 0;" spacing="2">
+            <Label fx:id="totalSalesLabel" text="Rs. 0.00" style="-fx-font-size:20px;-fx-font-weight:bold;-fx-text-fill:#2980B9;"/>
+            <Label text="Total Sales" style="-fx-font-size:11px;-fx-text-fill:#7F8C8D;"/>
+        </VBox>
+        <VBox style="-fx-background-color:white;-fx-padding:10 20;-fx-border-color:#DEE2E6;-fx-border-width:0 1 1 0;" spacing="2">
+            <Label fx:id="totalProfitLabel" text="Rs. 0.00" style="-fx-font-size:20px;-fx-font-weight:bold;-fx-text-fill:#27AE60;"/>
+            <Label text="Total Profit" style="-fx-font-size:11px;-fx-text-fill:#7F8C8D;"/>
+        </VBox>
+        <VBox style="-fx-background-color:white;-fx-padding:10 20;-fx-border-color:#DEE2E6;-fx-border-width:0 1 1 0;" spacing="2">
+            <Label fx:id="totalCountLabel" text="0" style="-fx-font-size:20px;-fx-font-weight:bold;-fx-text-fill:#2C3E50;"/>
+            <Label text="Transactions" style="-fx-font-size:11px;-fx-text-fill:#7F8C8D;"/>
+        </VBox>
+        <VBox style="-fx-background-color:white;-fx-padding:10 20;-fx-border-color:#DEE2E6;-fx-border-width:0 0 1 0;" spacing="2">
+            <Label fx:id="totalDiscountLabel" text="Rs. 0.00" style="-fx-font-size:20px;-fx-font-weight:bold;-fx-text-fill:#E74C3C;"/>
+            <Label text="Total Discounts" style="-fx-font-size:11px;-fx-text-fill:#7F8C8D;"/>
+        </VBox>
+        <Pane HBox.hgrow="ALWAYS" style="-fx-background-color:white;-fx-border-color:#DEE2E6;-fx-border-width:0 0 1 0;"/>
+    </HBox>
+
+    <!-- Sales table -->
+    <SplitPane orientation="HORIZONTAL" VBox.vgrow="ALWAYS" dividerPositions="0.65">
+        <!-- Left: table -->
+        <TableView fx:id="salesTable" style="-fx-border-color:transparent;">
+            <columns>
+                <TableColumn fx:id="colSaleNo"       text="Sale No"    prefWidth="110"/>
+                <TableColumn fx:id="colDate"         text="Date"       prefWidth="90"/>
+                <TableColumn fx:id="colTime"         text="Time"       prefWidth="70"/>
+                <TableColumn fx:id="colTerminal"     text="Terminal"   prefWidth="100"/>
+                <TableColumn fx:id="colCashier"      text="Cashier"    prefWidth="120"/>
+                <TableColumn fx:id="colCustomer"     text="Customer"   prefWidth="120"/>
+                <TableColumn fx:id="colItems"        text="Items"      prefWidth="55"/>
+                <TableColumn fx:id="colSubtotal"     text="Subtotal"   prefWidth="100"/>
+                <TableColumn fx:id="colDiscount"     text="Discount"   prefWidth="90"/>
+                <TableColumn fx:id="colTotal"        text="Total"      prefWidth="100"/>
+                <TableColumn fx:id="colStatus"       text="Status"     prefWidth="100"/>
+                <TableColumn fx:id="colOffline"      text="Mode"       prefWidth="70"/>
+            </columns>
+            <placeholder>
+                <Label text="No sales records found for the selected filters." style="-fx-text-fill:#BDC3C7;-fx-font-size:14px;"/>
+            </placeholder>
+        </TableView>
+
+        <!-- Right: sale detail -->
+        <VBox style="-fx-background-color:white;" spacing="0">
+            <Label text="Sale Detail" style="-fx-font-size:14px;-fx-font-weight:bold;-fx-text-fill:#2C3E50;-fx-padding:14 16;-fx-border-color:#DEE2E6;-fx-border-width:0 0 1 0;"/>
+            <VBox fx:id="saleDetailPanel" spacing="0" VBox.vgrow="ALWAYS" style="-fx-padding:0;">
+                <Label text="Select a sale to view details" style="-fx-text-fill:#BDC3C7;-fx-padding:20;-fx-font-size:13px;"/>
+            </VBox>
+            <HBox style="-fx-padding:12 16;-fx-border-color:#DEE2E6;-fx-border-width:1 0 0 0;" spacing="8">
+                <Button text="🖨  Reprint Receipt" onAction="#reprintReceipt" styleClass="btn-secondary"/>
+                <Button text="↩  Refund"           onAction="#processRefund"  styleClass="btn-danger"/>
+            </HBox>
+        </VBox>
+    </SplitPane>
+</VBox>

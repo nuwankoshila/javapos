@@ -1,0 +1,638 @@
+2026-12-05 19:39:55.332 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 19:39:55.337 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 19:39:57.712 [JavaFX-Launcher] WARN  c.smartpos.database.DatabaseManager - PostgreSQL unavailable – will use SQLite fallback. Reason: Failed to initialize pool: FATAL: password authentication failed for user "smartpos_user"
+2026-12-05 19:39:58.450 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 19:39:58.455 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_offline.db
+2026-12-05 19:39:58.456 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 19:39:58.473 [JavaFX-Launcher] ERROR c.smartpos.utilities.BarcodeService - assignMissingBarcodes failed
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such function: NOW)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1179)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1190)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.throwex(DB.java:1150)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare(NativeDB.java:132)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.prepare(DB.java:264)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:32)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:25)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:225)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:205)
+	at com.smartpos@1.0.0/com.smartpos.utilities.BarcodeService.assignMissingBarcodes(BarcodeService.java:227)
+	at com.smartpos@1.0.0/com.smartpos.app.MainApp.init(MainApp.java:43)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.LauncherImpl.launchApplication1(LauncherImpl.java:817)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.LauncherImpl.lambda$launchApplication$2(LauncherImpl.java:196)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 19:39:58.524 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 19:39:58.617 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - Trial period started: 2026-12-05 (expires 2026-12-12)
+2026-12-05 19:39:58.643 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 19:39:58.644 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 19:40:00.514 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 19:40:20.997 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 19:40:21.001 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 19:40:21.003 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 20:09:49.782 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 20:09:49.786 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 20:09:53.246 [JavaFX-Launcher] WARN  c.smartpos.database.DatabaseManager - PostgreSQL unavailable – will use SQLite fallback. Reason: Failed to initialize pool: The connection attempt failed.
+2026-12-05 20:09:54.078 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 20:09:54.084 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 20:09:54.084 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 20:09:54.106 [JavaFX-Launcher] ERROR c.smartpos.utilities.BarcodeService - assignMissingBarcodes failed
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such function: NOW)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1179)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1190)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.throwex(DB.java:1150)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare(NativeDB.java:132)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.prepare(DB.java:264)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:32)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:25)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:225)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:205)
+	at com.smartpos@1.0.0/com.smartpos.utilities.BarcodeService.assignMissingBarcodes(BarcodeService.java:227)
+	at com.smartpos@1.0.0/com.smartpos.app.MainApp.init(MainApp.java:43)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.LauncherImpl.launchApplication1(LauncherImpl.java:817)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.LauncherImpl.lambda$launchApplication$2(LauncherImpl.java:196)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 20:09:54.153 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 20:09:54.818 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 20:09:54.819 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 20:09:56.562 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 20:10:13.933 [Thread-4] ERROR c.s.repositories.UserRepository - Authentication error
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: roles)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1179)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1190)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.throwex(DB.java:1150)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare(NativeDB.java:132)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.prepare(DB.java:264)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:32)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:25)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:225)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:205)
+	at com.smartpos@1.0.0/com.smartpos.repositories.UserRepository.authenticate(UserRepository.java:36)
+	at com.smartpos@1.0.0/com.smartpos.users.LoginController$2.call(LoginController.java:73)
+	at com.smartpos@1.0.0/com.smartpos.users.LoginController$2.call(LoginController.java:71)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 20:12:53.863 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 20:12:53.866 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 20:12:53.868 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 20:13:18.250 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 20:13:18.254 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 20:13:21.689 [JavaFX-Launcher] WARN  c.smartpos.database.DatabaseManager - PostgreSQL unavailable – will use SQLite fallback. Reason: Failed to initialize pool: The connection attempt failed.
+2026-12-05 20:13:22.337 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 20:13:22.338 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 20:13:22.339 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 20:13:22.356 [JavaFX-Launcher] ERROR c.smartpos.utilities.BarcodeService - assignMissingBarcodes failed
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such function: NOW)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1179)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1190)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.throwex(DB.java:1150)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare(NativeDB.java:132)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.prepare(DB.java:264)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:32)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:25)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:225)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:205)
+	at com.smartpos@1.0.0/com.smartpos.utilities.BarcodeService.assignMissingBarcodes(BarcodeService.java:227)
+	at com.smartpos@1.0.0/com.smartpos.app.MainApp.init(MainApp.java:43)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.LauncherImpl.launchApplication1(LauncherImpl.java:817)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.LauncherImpl.lambda$launchApplication$2(LauncherImpl.java:196)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 20:13:22.382 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 20:13:22.842 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 20:13:22.843 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 20:13:24.510 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 20:13:46.453 [Thread-4] ERROR c.s.repositories.UserRepository - Authentication error
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: roles)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1179)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1190)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.throwex(DB.java:1150)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare(NativeDB.java:132)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.prepare(DB.java:264)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:32)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:25)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:225)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:205)
+	at com.smartpos@1.0.0/com.smartpos.repositories.UserRepository.authenticate(UserRepository.java:36)
+	at com.smartpos@1.0.0/com.smartpos.users.LoginController$2.call(LoginController.java:73)
+	at com.smartpos@1.0.0/com.smartpos.users.LoginController$2.call(LoginController.java:71)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 20:26:32.361 [Thread-5] ERROR c.s.repositories.UserRepository - Authentication error
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: roles)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1179)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1190)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.throwex(DB.java:1150)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare(NativeDB.java:132)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.prepare(DB.java:264)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:32)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:25)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:225)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:205)
+	at com.smartpos@1.0.0/com.smartpos.repositories.UserRepository.authenticate(UserRepository.java:36)
+	at com.smartpos@1.0.0/com.smartpos.users.LoginController$2.call(LoginController.java:73)
+	at com.smartpos@1.0.0/com.smartpos.users.LoginController$2.call(LoginController.java:71)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 20:26:37.558 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 20:26:37.562 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 20:26:37.564 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 20:26:52.058 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 20:26:52.061 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 20:26:55.454 [JavaFX-Launcher] WARN  c.smartpos.database.DatabaseManager - PostgreSQL unavailable – will use SQLite fallback. Reason: Failed to initialize pool: The connection attempt failed.
+2026-12-05 20:26:55.799 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 20:26:55.800 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 20:26:55.800 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 20:26:55.812 [JavaFX-Launcher] ERROR c.smartpos.utilities.BarcodeService - assignMissingBarcodes failed
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such function: NOW)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1179)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1190)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.throwex(DB.java:1150)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare(NativeDB.java:132)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.prepare(DB.java:264)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:32)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:25)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:225)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:205)
+	at com.smartpos@1.0.0/com.smartpos.utilities.BarcodeService.assignMissingBarcodes(BarcodeService.java:227)
+	at com.smartpos@1.0.0/com.smartpos.app.MainApp.init(MainApp.java:43)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.LauncherImpl.launchApplication1(LauncherImpl.java:817)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.LauncherImpl.lambda$launchApplication$2(LauncherImpl.java:196)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 20:26:55.834 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 20:26:56.239 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 20:26:56.239 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 20:26:57.460 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 20:27:11.523 [Thread-4] ERROR c.s.repositories.UserRepository - Authentication error
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: roles)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1179)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1190)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.throwex(DB.java:1150)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare(NativeDB.java:132)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.prepare(DB.java:264)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:32)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:25)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:225)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:205)
+	at com.smartpos@1.0.0/com.smartpos.repositories.UserRepository.authenticate(UserRepository.java:36)
+	at com.smartpos@1.0.0/com.smartpos.users.LoginController$2.call(LoginController.java:73)
+	at com.smartpos@1.0.0/com.smartpos.users.LoginController$2.call(LoginController.java:71)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 20:28:29.596 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 20:28:29.598 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 20:28:29.600 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 20:30:14.051 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 20:30:14.054 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 20:30:15.632 [JavaFX-Launcher] WARN  c.smartpos.database.DatabaseManager - PostgreSQL unavailable – will use SQLite fallback. Reason: Failed to initialize pool: FATAL: password authentication failed for user "smartpos_user"
+2026-12-05 20:30:15.891 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 20:30:15.893 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 20:30:15.893 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 20:30:15.904 [JavaFX-Launcher] ERROR c.smartpos.utilities.BarcodeService - assignMissingBarcodes failed
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such function: NOW)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1179)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1190)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.throwex(DB.java:1150)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare(NativeDB.java:132)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.prepare(DB.java:264)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:32)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:25)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:225)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:205)
+	at com.smartpos@1.0.0/com.smartpos.utilities.BarcodeService.assignMissingBarcodes(BarcodeService.java:227)
+	at com.smartpos@1.0.0/com.smartpos.app.MainApp.init(MainApp.java:43)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.LauncherImpl.launchApplication1(LauncherImpl.java:817)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.LauncherImpl.lambda$launchApplication$2(LauncherImpl.java:196)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 20:30:15.932 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 20:30:16.063 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 20:30:16.063 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 20:30:17.347 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 20:30:28.851 [Thread-4] ERROR c.s.repositories.UserRepository - Authentication error
+org.sqlite.SQLiteException: [SQLITE_ERROR] SQL error or missing database (no such table: roles)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1179)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.newSQLException(DB.java:1190)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.throwex(DB.java:1150)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare_utf8(Native Method)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.NativeDB.prepare(NativeDB.java:132)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.DB.prepare(DB.java:264)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.core.CorePreparedStatement.<init>(CorePreparedStatement.java:46)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3PreparedStatement.<init>(JDBC3PreparedStatement.java:32)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4PreparedStatement.<init>(JDBC4PreparedStatement.java:25)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc4.JDBC4Connection.prepareStatement(JDBC4Connection.java:34)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:225)
+	at org.xerial.sqlitejdbc@3.45.3.0/org.sqlite.jdbc3.JDBC3Connection.prepareStatement(JDBC3Connection.java:205)
+	at com.smartpos@1.0.0/com.smartpos.repositories.UserRepository.authenticate(UserRepository.java:36)
+	at com.smartpos@1.0.0/com.smartpos.users.LoginController$2.call(LoginController.java:73)
+	at com.smartpos@1.0.0/com.smartpos.users.LoginController$2.call(LoginController.java:71)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 20:32:56.738 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 20:32:56.741 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 20:32:56.742 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 20:33:57.769 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 20:33:57.773 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 20:33:58.454 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 20:33:58.727 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 20:33:58.728 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 20:33:58.729 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 20:33:58.785 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 20:33:58.897 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 20:33:58.897 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 20:34:00.069 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 20:34:51.960 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 20:34:51.963 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 20:34:51.972 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 20:34:51.972 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 20:35:52.828 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 20:35:52.832 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 20:35:53.469 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 20:35:53.756 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 20:35:53.757 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 20:35:53.758 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 20:35:53.801 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 20:35:53.894 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 20:35:53.894 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 20:35:55.030 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 20:37:17.179 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 20:37:17.181 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 20:37:17.189 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 20:37:17.189 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 20:37:57.491 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 20:37:57.495 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 20:37:58.337 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 20:37:58.668 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 20:37:58.670 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 20:37:58.670 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 20:37:58.723 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 20:37:58.832 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 20:37:58.834 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 20:38:00.637 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 20:38:05.280 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 20:38:05.283 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 20:38:05.290 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 20:38:05.291 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 20:38:40.045 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 20:38:40.049 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 20:38:40.673 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 20:38:40.957 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 20:38:40.959 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 20:38:40.959 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 20:38:41.006 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 20:38:41.108 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 20:38:41.108 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 20:38:42.185 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 20:39:45.989 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 20:39:45.994 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 20:39:46.003 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 20:39:46.003 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 20:44:23.954 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 20:44:23.957 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 20:44:24.716 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 20:44:25.005 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 20:44:25.006 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 20:44:25.006 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 20:44:25.049 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 20:44:25.161 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 20:44:25.162 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 20:44:26.325 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 20:44:57.894 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 20:44:57.896 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 20:44:57.911 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 20:44:57.912 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 20:49:40.723 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 20:49:40.726 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 20:49:41.369 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 20:49:41.642 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 20:49:41.643 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 20:49:41.643 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 20:49:41.682 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 20:49:41.782 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 20:49:41.783 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 20:49:42.884 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 20:52:43.922 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 20:52:43.932 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 20:52:43.944 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 20:52:43.945 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 20:55:50.696 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 20:55:50.701 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 20:55:51.572 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 20:55:52.110 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 20:55:52.111 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 20:55:52.112 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 20:55:52.158 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 20:55:52.310 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 20:55:52.310 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 20:55:53.653 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 20:56:07.193 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
+2026-12-05 20:56:07.228 [JavaFX Application Thread] ERROR com.smartpos.app.MainApp - Failed to load main window
+javafx.fxml.LoadException: 
+/I:/POSsystem/SmartPOS-v1.2-Final/SmartPOSv12/target/classes/com/smartpos/fxml/MainShell.fxml:37
+
+	at javafx.fxml@21.0.2/javafx.fxml.FXMLLoader.constructLoadException(FXMLLoader.java:2722)
+	at javafx.fxml@21.0.2/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2665)
+	at javafx.fxml@21.0.2/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2563)
+	at javafx.fxml@21.0.2/javafx.fxml.FXMLLoader.load(FXMLLoader.java:2531)
+	at com.smartpos@1.0.0/com.smartpos.app.MainApp.showMainWindow(MainApp.java:123)
+	at com.smartpos@1.0.0/com.smartpos.users.LoginController.lambda$onLogin$1(LoginController.java:87)
+	at javafx.base@21.0.2/com.sun.javafx.event.CompositeEventHandler.dispatchBubblingEvent(CompositeEventHandler.java:86)
+	at javafx.base@21.0.2/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:232)
+	at javafx.base@21.0.2/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:189)
+	at javafx.base@21.0.2/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:58)
+	at javafx.base@21.0.2/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114)
+	at javafx.base@21.0.2/com.sun.javafx.event.EventUtil.fireEventImpl(EventUtil.java:74)
+	at javafx.base@21.0.2/com.sun.javafx.event.EventUtil.fireEvent(EventUtil.java:54)
+	at javafx.base@21.0.2/javafx.event.Event.fireEvent(Event.java:198)
+	at javafx.graphics@21.0.2/javafx.concurrent.EventHelper.fireEvent(EventHelper.java:219)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task.fireEvent(Task.java:1332)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task.setState(Task.java:725)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task$TaskCallable.lambda$call$1(Task.java:1410)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
+	at javafx.graphics@21.0.2/com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:95)
+	at javafx.graphics@21.0.2/com.sun.glass.ui.win.WinApplication._runLoop(Native Method)
+	at javafx.graphics@21.0.2/com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:185)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: javax.xml.stream.XMLStreamException: ParseError at [row,col]:[37,52]
+Message: Element type "Button" must be followed by either attribute specifications, ">" or "/>".
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLStreamReaderImpl.next(XMLStreamReaderImpl.java:652)
+	at java.xml/javax.xml.stream.util.StreamReaderDelegate.next(StreamReaderDelegate.java:84)
+	at javafx.fxml@21.0.2/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2635)
+	... 23 common frames omitted
+2026-12-05 20:56:14.432 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
+2026-12-05 20:56:14.442 [JavaFX Application Thread] ERROR com.smartpos.app.MainApp - Failed to load main window
+javafx.fxml.LoadException: 
+/I:/POSsystem/SmartPOS-v1.2-Final/SmartPOSv12/target/classes/com/smartpos/fxml/MainShell.fxml:37
+
+	at javafx.fxml@21.0.2/javafx.fxml.FXMLLoader.constructLoadException(FXMLLoader.java:2722)
+	at javafx.fxml@21.0.2/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2665)
+	at javafx.fxml@21.0.2/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2563)
+	at javafx.fxml@21.0.2/javafx.fxml.FXMLLoader.load(FXMLLoader.java:2531)
+	at com.smartpos@1.0.0/com.smartpos.app.MainApp.showMainWindow(MainApp.java:123)
+	at com.smartpos@1.0.0/com.smartpos.users.LoginController.lambda$onLogin$1(LoginController.java:87)
+	at javafx.base@21.0.2/com.sun.javafx.event.CompositeEventHandler.dispatchBubblingEvent(CompositeEventHandler.java:86)
+	at javafx.base@21.0.2/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:232)
+	at javafx.base@21.0.2/com.sun.javafx.event.EventHandlerManager.dispatchBubblingEvent(EventHandlerManager.java:189)
+	at javafx.base@21.0.2/com.sun.javafx.event.BasicEventDispatcher.dispatchEvent(BasicEventDispatcher.java:58)
+	at javafx.base@21.0.2/com.sun.javafx.event.EventDispatchChainImpl.dispatchEvent(EventDispatchChainImpl.java:114)
+	at javafx.base@21.0.2/com.sun.javafx.event.EventUtil.fireEventImpl(EventUtil.java:74)
+	at javafx.base@21.0.2/com.sun.javafx.event.EventUtil.fireEvent(EventUtil.java:54)
+	at javafx.base@21.0.2/javafx.event.Event.fireEvent(Event.java:198)
+	at javafx.graphics@21.0.2/javafx.concurrent.EventHelper.fireEvent(EventHelper.java:219)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task.fireEvent(Task.java:1332)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task.setState(Task.java:725)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task$TaskCallable.lambda$call$1(Task.java:1410)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at javafx.graphics@21.0.2/com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
+	at javafx.graphics@21.0.2/com.sun.glass.ui.InvokeLaterDispatcher$Future.run(InvokeLaterDispatcher.java:95)
+	at javafx.graphics@21.0.2/com.sun.glass.ui.win.WinApplication._runLoop(Native Method)
+	at javafx.graphics@21.0.2/com.sun.glass.ui.win.WinApplication.lambda$runLoop$3(WinApplication.java:185)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: javax.xml.stream.XMLStreamException: ParseError at [row,col]:[37,52]
+Message: Element type "Button" must be followed by either attribute specifications, ">" or "/>".
+	at java.xml/com.sun.org.apache.xerces.internal.impl.XMLStreamReaderImpl.next(XMLStreamReaderImpl.java:652)
+	at java.xml/javax.xml.stream.util.StreamReaderDelegate.next(StreamReaderDelegate.java:84)
+	at javafx.fxml@21.0.2/javafx.fxml.FXMLLoader.loadImpl(FXMLLoader.java:2635)
+	... 23 common frames omitted
+2026-12-05 20:57:38.782 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 20:57:38.787 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 20:57:38.788 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session ended: admin
+2026-12-05 20:57:38.796 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 20:57:38.796 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 20:58:53.262 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 20:58:53.266 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 20:58:54.035 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 20:58:54.561 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 20:58:54.562 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 20:58:54.562 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 20:58:54.604 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 20:58:54.705 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 20:58:54.705 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 20:58:55.808 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 20:59:10.849 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
+2026-12-05 20:59:11.979 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager started (interval: 300s)
+2026-12-05 21:01:24.733 [JavaFX Application Thread] INFO  c.smartpos.utilities.BarcodeService - Auto-generated barcode 2004059192417 for product 011b5ebd-e82c-4844-b12a-237ddee668ee
+2026-12-05 21:05:03.964 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 21:05:03.967 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 21:05:03.968 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session ended: admin
+2026-12-05 21:05:03.975 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 21:05:03.975 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 21:05:17.663 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 21:05:17.666 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 21:05:18.322 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 21:05:18.635 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 21:05:18.636 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 21:05:18.637 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 21:05:18.684 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 21:05:18.780 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 21:05:18.781 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 21:05:19.959 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 21:05:39.533 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
+2026-12-05 21:05:40.502 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager started (interval: 300s)
+2026-12-05 21:11:55.140 [JavaFX Application Thread] INFO  c.smartpos.utilities.BarcodeService - Auto-generated barcode 2001899276215 for product 21e2aef3-f9de-436d-969f-faa18d492ccc
+2026-12-05 21:18:01.499 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 21:18:01.500 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 21:18:01.500 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session ended: admin
+2026-12-05 21:18:01.529 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 21:18:01.530 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 21:18:27.253 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 21:18:27.258 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 21:18:27.987 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 21:18:28.596 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 21:18:28.598 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 21:18:28.599 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 21:18:28.656 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 21:18:28.788 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 21:18:28.788 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 21:18:30.207 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 21:19:00.995 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
+2026-12-05 21:19:02.022 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager started (interval: 300s)
+2026-12-05 21:19:04.425 [JavaFX Application Thread] INFO  c.smartpos.hardware.BarcodeScanner - Global barcode scanner interceptor installed on scene
+2026-12-05 21:20:27.285 [Thread-11] INFO  c.s.repositories.SaleRepository - Sale completed: INV-001000 total=0
+2026-12-05 21:20:40.241 [Thread-12] INFO  com.smartpos.utilities.PrintService - Receipt PDF saved: C:\Users\Amma/SmartPOS_PDFs\Receipt_INV-001000_20261205_212039.pdf
+2026-12-05 21:21:21.394 [Thread-14] INFO  c.s.repositories.SaleRepository - Sale completed: INV-001001 total=0
+2026-12-05 21:21:57.557 [Thread-16] INFO  c.s.repositories.SaleRepository - Sale completed: INV-001002 total=0
+2026-12-05 21:22:27.805 [Thread-18] INFO  c.s.repositories.SaleRepository - Sale completed: INV-001003 total=0
+2026-12-05 21:22:30.390 [Thread-19] INFO  com.smartpos.utilities.PrintService - Invoice PDF saved: C:\Users\Amma/SmartPOS_PDFs\Invoice_INV-001003_20261205_212230.pdf
+2026-12-05 21:22:54.921 [Thread-21] INFO  c.s.repositories.SaleRepository - Sale completed: INV-001004 total=0
+2026-12-05 21:23:01.174 [Thread-22] INFO  com.smartpos.utilities.PrintService - Receipt PDF saved: C:\Users\Amma/SmartPOS_PDFs\Receipt_INV-001004_20261205_212301.pdf
+2026-12-05 21:27:32.886 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 21:27:32.890 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 21:27:32.890 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session ended: admin
+2026-12-05 21:27:32.900 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 21:27:32.900 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 21:27:49.467 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 21:27:49.472 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 21:27:50.968 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 21:27:51.763 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 21:27:51.765 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 21:27:51.765 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 21:27:51.860 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 21:27:52.089 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 21:27:52.090 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 21:27:56.721 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 21:28:15.504 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
+2026-12-05 21:28:17.153 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager started (interval: 300s)
+2026-12-05 21:28:25.144 [JavaFX Application Thread] INFO  c.smartpos.hardware.BarcodeScanner - Global barcode scanner interceptor installed on scene
+2026-12-05 22:28:57.949 [Thread-19] INFO  c.s.repositories.SaleRepository - Sale completed: INV-001005 total=0
+2026-12-05 22:29:01.684 [Thread-20] INFO  com.smartpos.utilities.PrintService - Receipt PDF saved: C:\Users\Amma/SmartPOS_PDFs\Receipt_INV-001005_20261205_222900.pdf
+2026-12-05 22:29:22.761 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 22:29:22.764 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 22:29:22.766 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session ended: admin
+2026-12-05 22:29:22.908 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 22:29:22.909 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 22:29:59.406 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 22:29:59.412 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 22:30:00.649 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 22:30:01.833 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 22:30:01.835 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 22:30:01.835 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 22:30:01.928 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 22:30:02.381 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 22:30:02.381 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 22:30:04.933 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 22:30:17.679 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
+2026-12-05 22:30:19.327 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager started (interval: 300s)
+2026-12-05 22:30:21.964 [JavaFX Application Thread] INFO  c.smartpos.hardware.BarcodeScanner - Global barcode scanner interceptor installed on scene
+2026-12-05 22:30:37.106 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 22:30:37.107 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 22:30:37.108 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session ended: admin
+2026-12-05 22:30:37.156 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 22:30:37.159 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 23:08:49.670 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 23:08:49.674 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 23:08:50.427 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 23:08:51.183 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 23:08:51.184 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 23:08:51.185 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 23:08:51.259 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 23:08:51.392 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 23:08:51.394 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 23:08:52.844 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 23:09:09.175 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
+2026-12-05 23:09:10.216 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager started (interval: 300s)
+2026-12-05 23:09:55.846 [JavaFX Application Thread] INFO  c.smartpos.hardware.BarcodeScanner - Global barcode scanner interceptor installed on scene
+2026-12-05 23:11:14.339 [Thread-12] ERROR com.smartpos.utilities.PrintService - PDF save failed
+java.lang.IllegalArgumentException: null
+	at layout@7.2.6/com.itextpdf.layout.element.Text.<init>(Text.java:69)
+	at layout@7.2.6/com.itextpdf.layout.element.Paragraph.<init>(Paragraph.java:82)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.twoColRow(PrintService.java:597)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.buildReceiptPdf(PrintService.java:369)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.saveReceiptAsPdf(PrintService.java:179)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog.renderPreview(PrintDialog.java:324)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog$1.call(PrintDialog.java:108)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog$1.call(PrintDialog.java:106)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 23:11:27.780 [Thread-13] INFO  c.s.repositories.SaleRepository - Sale completed: INV-001006 total=0
+2026-12-05 23:12:17.862 [Thread-16] ERROR com.smartpos.utilities.PrintService - PDF save failed
+java.lang.IllegalArgumentException: null
+	at layout@7.2.6/com.itextpdf.layout.element.Text.<init>(Text.java:69)
+	at layout@7.2.6/com.itextpdf.layout.element.Paragraph.<init>(Paragraph.java:82)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.twoColRow(PrintService.java:597)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.buildReceiptPdf(PrintService.java:369)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.saveReceiptAsPdf(PrintService.java:179)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog.renderPreview(PrintDialog.java:324)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog$1.call(PrintDialog.java:108)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog$1.call(PrintDialog.java:106)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 23:12:24.356 [Thread-17] ERROR com.smartpos.utilities.PrintService - PDF save failed
+java.lang.IllegalArgumentException: null
+	at layout@7.2.6/com.itextpdf.layout.element.Text.<init>(Text.java:69)
+	at layout@7.2.6/com.itextpdf.layout.element.Paragraph.<init>(Paragraph.java:82)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.twoColRow(PrintService.java:597)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.buildReceiptPdf(PrintService.java:369)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.saveReceiptAsPdf(PrintService.java:179)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog$2.call(PrintDialog.java:253)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog$2.call(PrintDialog.java:250)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 23:12:34.842 [Thread-19] ERROR com.smartpos.utilities.PrintService - PDF save failed
+java.lang.IllegalArgumentException: null
+	at layout@7.2.6/com.itextpdf.layout.element.Text.<init>(Text.java:69)
+	at layout@7.2.6/com.itextpdf.layout.element.Paragraph.<init>(Paragraph.java:82)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.twoColRow(PrintService.java:597)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.buildReceiptPdf(PrintService.java:369)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.saveReceiptAsPdf(PrintService.java:179)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog.renderPreview(PrintDialog.java:324)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog$1.call(PrintDialog.java:108)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog$1.call(PrintDialog.java:106)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 23:12:41.467 [Thread-20] ERROR com.smartpos.utilities.PrintService - PDF save failed
+java.lang.IllegalArgumentException: null
+	at layout@7.2.6/com.itextpdf.layout.element.Text.<init>(Text.java:69)
+	at layout@7.2.6/com.itextpdf.layout.element.Paragraph.<init>(Paragraph.java:82)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.twoColRow(PrintService.java:597)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.buildReceiptPdf(PrintService.java:369)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintService.saveReceiptAsPdf(PrintService.java:179)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog$2.call(PrintDialog.java:253)
+	at com.smartpos@1.0.0/com.smartpos.utilities.PrintDialog$2.call(PrintDialog.java:250)
+	at javafx.graphics@21.0.2/javafx.concurrent.Task$TaskCallable.call(Task.java:1399)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-05 23:12:57.931 [Thread-21] INFO  c.s.repositories.SaleRepository - Sale completed: INV-001007 total=0
+2026-12-05 23:13:41.307 [Thread-23] INFO  c.s.repositories.SaleRepository - Sale completed: INV-001008 total=0
+2026-12-05 23:13:48.609 [Thread-24] INFO  com.smartpos.utilities.PrintService - Receipt PDF saved: C:\Users\Amma/SmartPOS_PDFs\Receipt_INV-001008_20261205_231348.pdf
+2026-12-05 23:26:58.158 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 23:26:58.159 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 23:26:58.159 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session ended: admin
+2026-12-05 23:26:58.176 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 23:26:58.176 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-05 23:27:13.659 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-05 23:27:13.662 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-05 23:27:14.326 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-05 23:27:14.626 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-05 23:27:14.628 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-05 23:27:14.628 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-05 23:27:14.677 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-05 23:27:14.814 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-05 23:27:14.814 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-05 23:27:16.059 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-05 23:27:36.978 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
+2026-12-05 23:27:37.970 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager started (interval: 300s)
+2026-12-05 23:29:05.290 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 23:32:14.466 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
+2026-12-05 23:32:14.902 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager started (interval: 300s)
+2026-12-05 23:32:20.415 [JavaFX Application Thread] INFO  c.smartpos.hardware.BarcodeScanner - Global barcode scanner interceptor installed on scene
+2026-12-05 23:59:28.167 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-05 23:59:28.169 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-05 23:59:28.171 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session ended: admin
+2026-12-05 23:59:28.182 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-05 23:59:28.182 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.

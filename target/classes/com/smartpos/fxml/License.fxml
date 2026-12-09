@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartpos.security.LicenseInfoController"
+      stylesheets="@../css/smartpos.css"
+      spacing="0">
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background:transparent;-fx-background-color:transparent;">
+        <VBox spacing="20" style="-fx-padding:24;">
+
+            <!-- Status card -->
+            <VBox fx:id="statusCard" styleClass="card" spacing="16">
+                <HBox spacing="16" alignment="CENTER_LEFT">
+                    <Label fx:id="statusIconLabel" text="✅" style="-fx-font-size:40px;"/>
+                    <VBox spacing="6">
+                        <Label fx:id="statusTitleLabel" text="SmartPOS is Activated"
+                               style="-fx-font-size:22px;-fx-font-weight:bold;-fx-text-fill:#2C3E50;"/>
+                        <Label fx:id="statusSubLabel"   text=""
+                               style="-fx-font-size:14px;-fx-text-fill:#7F8C8D;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- License details card -->
+            <VBox styleClass="card" spacing="12">
+                <Label text="License Details" style="-fx-font-size:16px;-fx-font-weight:bold;-fx-text-fill:#2C3E50;"/>
+                <GridPane hgap="20" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="160"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Licensed To:" GridPane.rowIndex="0" style="-fx-font-weight:bold;-fx-text-fill:#7F8C8D;"/>
+                    <Label fx:id="licensedToLabel" text="" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Serial Key:" GridPane.rowIndex="1" style="-fx-font-weight:bold;-fx-text-fill:#7F8C8D;"/>
+                    <Label fx:id="serialKeyLabel" text="" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                           style="-fx-font-family:'Courier New';"/>
+                    <Label text="Edition:" GridPane.rowIndex="2" style="-fx-font-weight:bold;-fx-text-fill:#7F8C8D;"/>
+                    <Label fx:id="editionLabel" text="" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="Max Terminals:" GridPane.rowIndex="3" style="-fx-font-weight:bold;-fx-text-fill:#7F8C8D;"/>
+                    <Label fx:id="terminalsLabel" text="" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Label text="Issued Date:" GridPane.rowIndex="4" style="-fx-font-weight:bold;-fx-text-fill:#7F8C8D;"/>
+                    <Label fx:id="issuedLabel" text="" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    <Label text="Expiry:" GridPane.rowIndex="5" style="-fx-font-weight:bold;-fx-text-fill:#7F8C8D;"/>
+                    <Label fx:id="expiryLabel" text="" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                </GridPane>
+            </VBox>
+
+            <!-- Machine info card -->
+            <VBox styleClass="card" spacing="12">
+                <Label text="Machine Information" style="-fx-font-size:16px;-fx-font-weight:bold;-fx-text-fill:#2C3E50;"/>
+                <GridPane hgap="20" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="160"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Machine ID:" style="-fx-font-weight:bold;-fx-text-fill:#7F8C8D;"/>
+                    <Label fx:id="machineIdLabel" text="" GridPane.columnIndex="1"
+                           style="-fx-font-family:'Courier New';-fx-font-size:12px;"/>
+                </GridPane>
+                <Label text="Share this Machine ID with support when requesting license transfer."
+                       style="-fx-font-size:11px;-fx-text-fill:#95A5A6;"/>
+            </VBox>
+
+            <!-- Actions -->
+            <HBox spacing="12">
+                <Button text="🔑  Enter New License Key" onAction="#changeLicense" styleClass="btn-primary"/>
+                <Button text="🗑  Revoke License"        onAction="#revokeLicense"  styleClass="btn-danger"/>
+            </HBox>
+
+            <!-- Trial activate panel (shown if on trial) -->
+            <VBox fx:id="activatePanel" managed="false" visible="false" styleClass="card" spacing="12"
+                  style="-fx-border-color:#2980B9;-fx-border-radius:12;-fx-border-width:2;">
+                <Label text="🔑  Activate License" style="-fx-font-size:16px;-fx-font-weight:bold;-fx-text-fill:#2980B9;"/>
+                <VBox spacing="6">
+                    <Label text="SERIAL KEY" styleClass="form-label"/>
+                    <TextField fx:id="keyField" promptText="SPOS-XXXX-XXXX-XXXX-XXXX"
+                               style="-fx-font-family:'Courier New';-fx-font-size:14px;-fx-pref-height:40px;"/>
+                </VBox>
+                <GridPane hgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+                    <VBox spacing="6" GridPane.columnIndex="0">
+                        <Label text="BUSINESS NAME" styleClass="form-label"/>
+                        <TextField fx:id="nameField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="6" GridPane.columnIndex="1">
+                        <Label text="EMAIL" styleClass="form-label"/>
+                        <TextField fx:id="emailField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                </GridPane>
+                <Label fx:id="activateErrorLabel" text="" managed="false" visible="false"
+                       style="-fx-text-fill:#E74C3C;-fx-font-size:13px;"/>
+                <Button text="Activate Now" onAction="#activateNow" styleClass="btn-primary" prefWidth="200"/>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>

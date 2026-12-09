@@ -1,0 +1,266 @@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// ── State ──────────────────────────────────────────────────────────────────────
+let appState = {
+  currency: 'Rs.',
+  inventory: [],
+  salesChart: null,
+};
+
+// ── Initialise ─────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  setToday();
+  refresh();
+});
+
+function refresh() {
+  showSpinner(true);
+  loadDashboard();
+}
+
+// ── Date helpers ───────────────────────────────────────────────────────────────
+function todayStr() {
+  return new Date().toISOString().substring(0, 10);
+}
+
+function setToday() {
+  const t = todayStr();
+  document.getElementById('fromDate').value = t;
+  document.getElementById('toDate').value   = t;
+}
+
+function setThisWeek() {
+  const today = new Date();
+  const dow   = today.getDay() || 7;
+  const mon   = new Date(today);
+  mon.setDate(today.getDate() - dow + 1);
+  document.getElementById('fromDate').value = mon.toISOString().substring(0, 10);
+  document.getElementById('toDate').value   = todayStr();
+}
+
+function setThisMonth() {
+  const today = new Date();
+  document.getElementById('fromDate').value = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-01';
+  document.getElementById('toDate').value   = todayStr();
+}
+
+function applyDateFilter() {
+  const from = document.getElementById('fromDate').value;
+  const to   = document.getElementById('toDate').value;
+  if (!from || !to) return;
+  loadSales(from, to);
+  loadTopProducts(from, to);
+  loadCashiers(from, to);
+}
+
+// ── API calls via Apps Script ──────────────────────────────────────────────────
+function loadDashboard() {
+  google.script.run
+    .withSuccessHandler(function(data) {
+      showSpinner(false);
+      if (!data.success) { showError('Failed to load dashboard: ' + data.error); return; }
+      appState.currency = data.currency || 'Rs.';
+      document.getElementById('shopName').textContent   = data.shopName || 'SmartPOS';
+      document.getElementById('lastUpdated').textContent= '⏱ Updated: ' + new Date(data.updatedAt).toLocaleTimeString();
+      document.getElementById('todaySales').textContent         = appState.currency + ' ' + fmt(data.todaySales);
+      document.getElementById('todayProfit').textContent        = appState.currency + ' ' + fmt(data.todayProfit);
+      document.getElementById('todayTransactions').textContent  = data.todayTransactions;
+      document.getElementById('avgSaleValue').textContent       = appState.currency + ' ' + fmt(data.avgSaleValue);
+      document.getElementById('lowStockProducts').textContent   = data.lowStockProducts;
+      document.getElementById('outOfStockProducts').textContent = data.outOfStockProducts;
+
+      loadSalesTrend();
+      loadTopProducts(todayStr(), todayStr());
+      loadSales(todayStr(), todayStr());
+      loadInventory();
+      loadCashiers(todayStr(), todayStr());
+    })
+    .withFailureHandler(function(err) { showSpinner(false); showError('Error: ' + err); })
+    .getDashboardData();
+}
+
+function loadSalesTrend() {
+  google.script.run
+    .withSuccessHandler(function(data) {
+      if (!data.success || !data.days) return;
+      renderSalesChart(data.days);
+    })
+    .getDailySummary(7);
+}
+
+function loadTopProducts(from, to) {
+  google.script.run
+    .withSuccessHandler(function(data) {
+      if (!data.success) return;
+      const container = document.getElementById('topProductsList');
+      if (!data.products || data.products.length === 0) {
+        container.innerHTML = '<div class="empty">No sales data for this period</div>';
+        return;
+      }
+      container.innerHTML = data.products.map((p, i) => `
+        <div class="list-row">
+          <div style="font-size:18px;min-width:28px;text-align:center;">${i < 3 ? ['🥇','🥈','🥉'][i] : (i+1)}</div>
+          <div>
+            <div class="list-name">${esc(p.name)}</div>
+            <div class="list-sub">Qty sold: ${p.qty}</div>
+          </div>
+          <div class="list-amt">${appState.currency} ${fmt(p.revenue)}</div>
+        </div>`).join('');
+    })
+    .getTopProducts(from, to, 10);
+}
+
+function loadSales(from, to) {
+  google.script.run
+    .withSuccessHandler(function(data) {
+      if (!data.success) return;
+      const container = document.getElementById('salesList');
+      if (!data.sales || data.sales.length === 0) {
+        container.innerHTML = '<div class="empty">No sales for this period</div>';
+        return;
+      }
+      container.innerHTML = data.sales.slice(0, 50).map(s => `
+        <div class="list-row">
+          <div>
+            <div class="list-name">${esc(s.saleNo)}</div>
+            <div class="list-sub">${s.time ? String(s.time).substring(11, 16) : ''} · ${esc(s.cashier)} · ${esc(s.customer||'Walk-in')}</div>
+          </div>
+          <span class="badge badge-${s.status==='COMPLETED'?'green':'orange'}">${s.status}</span>
+          <div class="list-amt">${appState.currency} ${fmt(s.total)}</div>
+        </div>`).join('');
+    })
+    .getSalesData(from, to);
+}
+
+function loadInventory() {
+  google.script.run
+    .withSuccessHandler(function(data) {
+      if (!data.success) return;
+      appState.inventory = data.products || [];
+      renderInventory();
+    })
+    .getInventoryReport();
+}
+
+function filterInventory() {
+  renderInventory();
+}
+
+function renderInventory() {
+  const container = document.getElementById('inventoryList');
+  const query  = (document.getElementById('inventorySearch')?.value || '').toLowerCase();
+  const filter = document.getElementById('inventoryFilter')?.value || 'all';
+
+  let products = appState.inventory.filter(p => {
+    if (filter !== 'all' && p.status !== filter) return false;
+    if (query && !p.name.toLowerCase().includes(query) && !(p.code||'').toLowerCase().includes(query)) return false;
+    return true;
+  });
+
+  if (products.length === 0) {
+    container.innerHTML = '<div class="empty">No products found</div>';
+    return;
+  }
+
+  container.innerHTML = products.slice(0, 100).map(p => {
+    const badgeClass = p.status === 'OUT_OF_STOCK' ? 'badge-red' : p.status === 'LOW_STOCK' ? 'badge-orange' : 'badge-green';
+    const statusText = p.status.replace('_',' ');
+    return `<div class="list-row">
+      <div style="flex:1;">
+        <div class="list-name">${esc(p.name)}</div>
+        <div class="list-sub">${esc(p.code||'')}${p.barcode?' · '+esc(p.barcode):''} · ${esc(p.category||'')}</div>
+      </div>
+      <div style="text-align:right;min-width:80px;">
+        <div class="list-name">${p.stock} ${esc(p.unit||'pcs')}</div>
+        <div class="list-sub">Min: ${p.minStock}</div>
+      </div>
+      <span class="badge ${badgeClass}">${statusText}</span>
+    </div>`;
+  }).join('');
+}
+
+function loadCashiers(from, to) {
+  google.script.run
+    .withSuccessHandler(function(data) {
+      if (!data.success) return;
+      const container = document.getElementById('cashierList');
+      if (!data.cashiers || data.cashiers.length === 0) {
+        container.innerHTML = '<div class="empty">No cashier data for this period</div>';
+        return;
+      }
+      container.innerHTML = data.cashiers.map(c => `
+        <div class="list-row">
+          <div style="font-size:28px;min-width:36px;text-align:center;">👤</div>
+          <div style="flex:1;">
+            <div class="list-name">${esc(c.cashier)}</div>
+            <div class="list-sub">${c.count} sales · Avg: ${appState.currency} ${fmt(c.avg)}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="list-amt">${appState.currency} ${fmt(c.sales)}</div>
+            <div class="list-sub" style="color:#27AE60;">Profit: ${appState.currency} ${fmt(c.profit)}</div>
+          </div>
+        </div>`).join('');
+    })
+    .getCashierReport(from, to);
+}
+
+// ── Chart ──────────────────────────────────────────────────────────────────────
+function renderSalesChart(days) {
+  const ctx = document.getElementById('salesChart').getContext('2d');
+  if (appState.salesChart) appState.salesChart.destroy();
+
+  appState.salesChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels:   days.map(d => d.label),
+      datasets: [
+        {
+          label: 'Sales',
+          data:  days.map(d => parseFloat(d.sales) || 0),
+          backgroundColor: 'rgba(41,128,185,0.7)',
+          borderRadius: 4,
+        },
+        {
+          label: 'Profit',
+          data:  days.map(d => parseFloat(d.profit) || 0),
+          backgroundColor: 'rgba(39,174,96,0.7)',
+          borderRadius: 4,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: { legend: { position: 'bottom' } },
+      scales: { y: { beginAtZero: true } }
+    }
+  });
+}
+
+// ── Tab navigation ─────────────────────────────────────────────────────────────
+function showTab(tab, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tab).style.display = '';
+  btn.classList.add('active');
+}
+
+// ── Helpers ────────────────────────────────────────────────────────────────────
+function fmt(v) {
+  const n = parseFloat(v) || 0;
+  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function showSpinner(show) {
+  document.getElementById('spinner').style.display = show ? 'flex' : 'none';
+}
+
+function showError(msg) {
+  console.error(msg);
+}
+</script>

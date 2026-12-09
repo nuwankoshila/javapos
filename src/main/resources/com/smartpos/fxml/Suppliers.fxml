@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartpos.suppliers.SuppliersController"
+      stylesheets="@../css/smartpos.css" spacing="0">
+    <HBox style="-fx-padding:14 20;-fx-background-color:white;-fx-border-color:#DEE2E6;-fx-border-width:0 0 1 0;"
+          spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="🔍  Search suppliers..." styleClass="search-field" prefWidth="260"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button text="⊕  Add Supplier" onAction="#addSupplier" styleClass="btn-primary"/>
+    </HBox>
+    <TableView fx:id="suppliersTable" VBox.vgrow="ALWAYS" style="-fx-border-color:transparent;">
+        <columns>
+            <TableColumn fx:id="colName"    text="Company Name"   prefWidth="200"/>
+            <TableColumn fx:id="colContact" text="Contact Person" prefWidth="150"/>
+            <TableColumn fx:id="colPhone"   text="Phone"          prefWidth="130"/>
+            <TableColumn fx:id="colEmail"   text="Email"          prefWidth="180"/>
+            <TableColumn fx:id="colCity"    text="City"           prefWidth="120"/>
+            <TableColumn fx:id="colTerms"   text="Pay Terms"      prefWidth="90"/>
+            <TableColumn fx:id="colStatus"  text="Status"         prefWidth="90"/>
+            <TableColumn fx:id="colActions" text="Actions"        prefWidth="140"/>
+        </columns>
+        <placeholder><Label text="No suppliers found." style="-fx-text-fill:#BDC3C7;-fx-font-size:14px;"/></placeholder>
+    </TableView>
+</VBox>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartpos.dashboard.DashboardController"
+      stylesheets="@../css/smartpos.css"
+      spacing="0">
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background:transparent; -fx-background-color:transparent;">
+        <VBox spacing="24" style="-fx-padding:24;">
+
+            <!-- Date filter row -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="Overview" style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#2C3E50;" HBox.hgrow="ALWAYS"/>
+                <DatePicker fx:id="fromDate" promptText="From date" prefWidth="140"/>
+                <DatePicker fx:id="toDate"   promptText="To date"   prefWidth="140"/>
+                <Button text="Today"    onAction="#filterToday"    styleClass="btn-secondary"/>
+                <Button text="This Week" onAction="#filterWeek"    styleClass="btn-secondary"/>
+                <Button text="This Month" onAction="#filterMonth"  styleClass="btn-secondary"/>
+                <Button text="Refresh"  onAction="#refresh"        styleClass="btn-primary"/>
+            </HBox>
+
+            <!-- Stat cards row 1 -->
+            <GridPane hgap="16" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="16.66"/>
+                    <ColumnConstraints percentWidth="16.66"/>
+                    <ColumnConstraints percentWidth="16.66"/>
+                    <ColumnConstraints percentWidth="16.66"/>
+                    <ColumnConstraints percentWidth="16.66"/>
+                    <ColumnConstraints percentWidth="16.66"/>
+                </columnConstraints>
+
+                <!-- Today Sales -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="0" spacing="8">
+                    <Label text="💰" style="-fx-font-size:28px;"/>
+                    <Label fx:id="todaySalesLabel" text="Rs. 0.00" styleClass="stat-card-value" style="-fx-font-size:22px;"/>
+                    <Label text="TODAY'S SALES" styleClass="stat-card-label"/>
+                </VBox>
+
+                <!-- Today Profit -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="1" spacing="8">
+                    <Label text="📈" style="-fx-font-size:28px;"/>
+                    <Label fx:id="todayProfitLabel" text="Rs. 0.00" styleClass="stat-card-value" style="-fx-font-size:22px; -fx-text-fill:#27AE60;"/>
+                    <Label text="TODAY'S PROFIT" styleClass="stat-card-label"/>
+                </VBox>
+
+                <!-- Transactions -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="2" spacing="8">
+                    <Label text="🧾" style="-fx-font-size:28px;"/>
+                    <Label fx:id="transactionsLabel" text="0" styleClass="stat-card-value"/>
+                    <Label text="TRANSACTIONS" styleClass="stat-card-label"/>
+                </VBox>
+
+                <!-- Avg Sale -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="3" spacing="8">
+                    <Label text="📊" style="-fx-font-size:28px;"/>
+                    <Label fx:id="avgSaleLabel" text="Rs. 0.00" styleClass="stat-card-value" style="-fx-font-size:22px;"/>
+                    <Label text="AVG. SALE VALUE" styleClass="stat-card-label"/>
+                </VBox>
+
+                <!-- Low Stock -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="4" spacing="8" onMouseClicked="#onLowStockClick" style="-fx-cursor:hand;">
+                    <Label text="⚠️" style="-fx-font-size:28px;"/>
+                    <Label fx:id="lowStockLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill:#E67E22;"/>
+                    <Label text="LOW STOCK" styleClass="stat-card-label"/>
+                </VBox>
+
+                <!-- Out of Stock -->
+                <VBox styleClass="stat-card" GridPane.columnIndex="5" spacing="8" onMouseClicked="#onOutStockClick" style="-fx-cursor:hand;">
+                    <Label text="🚫" style="-fx-font-size:28px;"/>
+                    <Label fx:id="outStockLabel" text="0" styleClass="stat-card-value" style="-fx-text-fill:#E74C3C;"/>
+                    <Label text="OUT OF STOCK" styleClass="stat-card-label"/>
+                </VBox>
+            </GridPane>
+
+            <!-- Row 2 -->
+            <GridPane hgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.33"/>
+                </columnConstraints>
+
+                <VBox styleClass="stat-card" GridPane.columnIndex="0" spacing="8">
+                    <Label text="📦" style="-fx-font-size:28px;"/>
+                    <Label fx:id="totalProductsLabel" text="0" styleClass="stat-card-value"/>
+                    <Label text="TOTAL PRODUCTS" styleClass="stat-card-label"/>
+                </VBox>
+                <VBox styleClass="stat-card" GridPane.columnIndex="1" spacing="8">
+                    <Label text="💎" style="-fx-font-size:28px;"/>
+                    <Label fx:id="stockValueLabel" text="Rs. 0.00" styleClass="stat-card-value" style="-fx-font-size:22px;"/>
+                    <Label text="TOTAL STOCK VALUE" styleClass="stat-card-label"/>
+                </VBox>
+                <VBox styleClass="stat-card" GridPane.columnIndex="2" spacing="8">
+                    <Label text="☁" style="-fx-font-size:28px;"/>
+                    <Label fx:id="pendingSyncLabel" text="0 pending" styleClass="stat-card-value" style="-fx-font-size:22px;"/>
+                    <Label text="CLOUD SYNC" styleClass="stat-card-label"/>
+                    <Label fx:id="lastSyncLabel" text="Never synced" style="-fx-font-size:11px; -fx-text-fill:#95A5A6;"/>
+                </VBox>
+            </GridPane>
+
+            <!-- Bottom panels: recent sales + top products -->
+            <HBox spacing="16">
+
+                <!-- Recent Sales -->
+                <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Recent Sales" style="-fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:#2C3E50;" HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="dateRangeLabel" text="Today" style="-fx-font-size:12px; -fx-text-fill:#7F8C8D;"/>
+                    </HBox>
+                    <TableView fx:id="recentSalesTable" prefHeight="280" style="-fx-border-color:transparent;">
+                        <columns>
+                            <TableColumn fx:id="colSaleNo"       text="Sale No"   prefWidth="100"/>
+                            <TableColumn fx:id="colSaleTime"     text="Time"      prefWidth="90"/>
+                            <TableColumn fx:id="colCashier"      text="Cashier"   prefWidth="110"/>
+                            <TableColumn fx:id="colSaleCustomer" text="Customer"  prefWidth="110"/>
+                            <TableColumn fx:id="colSaleTotal"    text="Total"     prefWidth="100"/>
+                            <TableColumn fx:id="colSaleStatus"   text="Status"    prefWidth="90"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No sales today" style="-fx-text-fill:#BDC3C7; -fx-font-size:14px;"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+
+                <!-- Top Products -->
+                <VBox styleClass="card" spacing="12" prefWidth="300">
+                    <Label text="Top Products Today" style="-fx-font-size:16px; -fx-font-weight:bold; -fx-text-fill:#2C3E50;"/>
+                    <TableView fx:id="topProductsTable" prefHeight="280" style="-fx-border-color:transparent;">
+                        <columns>
+                            <TableColumn fx:id="colTopName" text="Product" prefWidth="160"/>
+                            <TableColumn fx:id="colTopQty"  text="Qty Sold" prefWidth="80"/>
+                            <TableColumn fx:id="colTopRev"  text="Revenue"  prefWidth="90"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No data" style="-fx-text-fill:#BDC3C7;"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>

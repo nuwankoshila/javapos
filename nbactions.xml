@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+    <action>
+        <actionName>run</actionName>
+        <goals>
+            <goal>org.openjfx:javafx-maven-plugin:0.0.8:run</goal>
+        </goals>
+        <properties>
+            <exec.mainClass>com.smartpos.app.MainApp</exec.mainClass>
+        </properties>
+    </action>
+    <action>
+        <actionName>run.keygen</actionName>
+        <goals>
+            <goal>org.openjfx:javafx-maven-plugin:0.0.8:run</goal>
+        </goals>
+        <properties>
+            <exec.mainClass>com.smartpos.security.KeyGenApp</exec.mainClass>
+        </properties>
+    </action>
+    <action>
+        <actionName>debug</actionName>
+        <goals>
+            <goal>org.openjfx:javafx-maven-plugin:0.0.8:run</goal>
+        </goals>
+        <properties>
+            <exec.mainClass>com.smartpos.app.MainApp</exec.mainClass>
+        </properties>
+    </action>
+</actions>

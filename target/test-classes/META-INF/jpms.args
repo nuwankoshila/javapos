@@ -1,0 +1,6 @@
+--add-reads
+com.smartpos=ALL-UNNAMED
+--patch-module
+com.smartpos=_
+--add-reads
+com.smartpos=ALL-UNNAMED

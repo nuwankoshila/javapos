@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.smartpos.security.LicenseActivationController"
+           stylesheets="@../css/smartpos.css">
+
+    <!-- Background gradient -->
+    <Pane style="-fx-background-color: linear-gradient(to bottom right, #1A2340, #2980B9);"/>
+
+    <VBox alignment="CENTER" spacing="20" style="-fx-padding:40;">
+
+        <!-- Logo -->
+        <VBox alignment="CENTER" spacing="6">
+            <Label text="SmartPOS" style="-fx-font-size:40px;-fx-font-weight:bold;-fx-text-fill:white;"/>
+            <Label text="Retail Management System" style="-fx-font-size:14px;-fx-text-fill:rgba(255,255,255,0.7);"/>
+        </VBox>
+
+        <!-- Main card -->
+        <VBox style="-fx-background-color:white;-fx-background-radius:16;-fx-padding:36;-fx-max-width:520;"
+              spacing="20">
+
+            <!-- Trial badge (shown during trial) -->
+            <HBox fx:id="trialBanner" alignment="CENTER" spacing="8"
+                  style="-fx-background-color:#EBF5FB;-fx-background-radius:8;-fx-padding:10 16;">
+                <Label text="🕐" style="-fx-font-size:18px;"/>
+                <VBox spacing="2">
+                    <Label fx:id="trialDaysLabel" text="7 days remaining in your trial"
+                           style="-fx-font-size:14px;-fx-font-weight:bold;-fx-text-fill:#2980B9;"/>
+                    <Label text="Activate SmartPOS to remove this limitation."
+                           style="-fx-font-size:12px;-fx-text-fill:#7F8C8D;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Expired banner -->
+            <HBox fx:id="expiredBanner" alignment="CENTER" spacing="8" managed="false" visible="false"
+                  style="-fx-background-color:#FDEDEC;-fx-background-radius:8;-fx-padding:10 16;">
+                <Label text="🚫" style="-fx-font-size:18px;"/>
+                <Label text="Your trial has expired. Please activate SmartPOS to continue."
+                       style="-fx-font-size:13px;-fx-font-weight:bold;-fx-text-fill:#E74C3C;" wrapText="true"/>
+            </HBox>
+
+            <!-- Section title -->
+            <VBox spacing="4">
+                <Label text="Activate Your License" style="-fx-font-size:22px;-fx-font-weight:bold;-fx-text-fill:#1A2340;"/>
+                <Label text="Enter your serial key to unlock the full version of SmartPOS."
+                       style="-fx-font-size:13px;-fx-text-fill:#7F8C8D;" wrapText="true"/>
+            </VBox>
+
+            <!-- Error / success message -->
+            <Label fx:id="messageLabel" text="" wrapText="true" managed="false" visible="false"
+                   style="-fx-background-radius:8;-fx-padding:10 14;-fx-font-size:13px;"/>
+
+            <!-- Serial key input -->
+            <VBox spacing="6">
+                <Label text="SERIAL KEY" styleClass="form-label"/>
+                <TextField fx:id="serialKeyField"
+                           promptText="SPOS-XXXX-XXXX-XXXX-XXXX"
+                           style="-fx-pref-height:46px;-fx-font-size:16px;-fx-font-family:'Courier New';-fx-letter-spacing:2px;"/>
+                <Label text="Format: SPOS-XXXX-XXXX-XXXX-XXXX" style="-fx-font-size:11px;-fx-text-fill:#95A5A6;"/>
+            </VBox>
+
+            <!-- Name and email -->
+            <GridPane hgap="12" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+                <VBox spacing="6" GridPane.columnIndex="0">
+                    <Label text="BUSINESS NAME" styleClass="form-label"/>
+                    <TextField fx:id="businessNameField" promptText="Your shop name" style="-fx-pref-height:36px;"/>
+                </VBox>
+                <VBox spacing="6" GridPane.columnIndex="1">
+                    <Label text="EMAIL" styleClass="form-label"/>
+                    <TextField fx:id="emailField" promptText="your@email.com" style="-fx-pref-height:36px;"/>
+                </VBox>
+            </GridPane>
+
+            <!-- Buttons -->
+            <HBox spacing="12">
+                <Button fx:id="continueTrialBtn" text="Continue Trial"
+                        onAction="#continueTrial" styleClass="btn-secondary"
+                        HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="🔑  Activate License"
+                        onAction="#activateLicense" styleClass="btn-primary"
+                        style="-fx-pref-height:46px;-fx-font-size:15px;"
+                        HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            </HBox>
+
+            <!-- Machine info -->
+            <HBox alignment="CENTER">
+                <Label fx:id="fingerprintLabel" text=""
+                       style="-fx-font-size:11px;-fx-text-fill:#BDC3C7;-fx-font-family:'Courier New';"/>
+            </HBox>
+
+        </VBox>
+
+        <!-- License info (shown when already licensed) -->
+        <VBox fx:id="licenseInfoBox" managed="false" visible="false"
+              style="-fx-background-color:rgba(255,255,255,0.1);-fx-background-radius:12;-fx-padding:16 24;"
+              spacing="6">
+            <Label text="✅  SmartPOS is Activated" style="-fx-font-size:16px;-fx-font-weight:bold;-fx-text-fill:white;"/>
+            <Label fx:id="licenseDetailLabel" text="" style="-fx-font-size:12px;-fx-text-fill:rgba(255,255,255,0.8);"/>
+        </VBox>
+
+        <Label text="v1.0.0 · © SmartPOS · All Rights Reserved"
+               style="-fx-font-size:11px;-fx-text-fill:rgba(255,255,255,0.4);"/>
+    </VBox>
+</StackPane>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartpos.expenses.ExpensesController"
+      stylesheets="@../css/smartpos.css" spacing="0">
+    <HBox style="-fx-padding:14 20;-fx-background-color:white;-fx-border-color:#DEE2E6;-fx-border-width:0 0 1 0;"
+          spacing="10" alignment="CENTER_LEFT">
+        <DatePicker fx:id="fromDate" prefWidth="140"/>
+        <DatePicker fx:id="toDate"   prefWidth="140"/>
+        <ComboBox fx:id="categoryFilter" prefWidth="160" promptText="All Categories"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Label fx:id="totalLabel" text="Total: Rs. 0.00"
+               style="-fx-font-size:16px;-fx-font-weight:bold;-fx-text-fill:#2980B9;"/>
+        <Button text="⊕  Add Expense" styleClass="btn-primary"/>
+        <Button text="Today" onAction="#filterToday" styleClass="btn-secondary"/>
+    </HBox>
+    <TableView fx:id="expensesTable" VBox.vgrow="ALWAYS" style="-fx-border-color:transparent;">
+        <columns>
+            <TableColumn fx:id="colExpNo"     text="Expense No"  prefWidth="120"/>
+            <TableColumn fx:id="colDate"      text="Date"        prefWidth="100"/>
+            <TableColumn fx:id="colCategory"  text="Category"    prefWidth="130"/>
+            <TableColumn fx:id="colDesc"      text="Description" prefWidth="250"/>
+            <TableColumn fx:id="colAmount"    text="Amount"      prefWidth="110"/>
+            <TableColumn fx:id="colPayment"   text="Payment"     prefWidth="100"/>
+            <TableColumn fx:id="colRef"       text="Reference"   prefWidth="120"/>
+        </columns>
+        <placeholder><Label text="No expenses recorded for the selected period." style="-fx-text-fill:#BDC3C7;-fx-font-size:14px;"/></placeholder>
+    </TableView>
+</VBox>

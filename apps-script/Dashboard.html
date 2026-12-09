@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>SmartPOS Dashboard</title>
+<?!= include('Styles'); ?>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <div>
+      <h1 id="shopName">SmartPOS Dashboard</h1>
+      <p id="lastUpdated" class="subtitle">Loading...</p>
+    </div>
+    <button onclick="refresh()" class="btn btn-sm">🔄 Refresh</button>
+  </div>
+</header>
+
+<!-- Date range filter -->
+<div class="filter-bar">
+  <input type="date" id="fromDate" class="date-input">
+  <span style="color:#7F8C8D;">to</span>
+  <input type="date" id="toDate" class="date-input">
+  <button onclick="applyDateFilter()" class="btn btn-sm">Apply</button>
+  <button onclick="setToday()" class="btn btn-sm btn-outline">Today</button>
+  <button onclick="setThisWeek()" class="btn btn-sm btn-outline">Week</button>
+  <button onclick="setThisMonth()" class="btn btn-sm btn-outline">Month</button>
+</div>
+
+<!-- Tab navigation -->
+<nav class="tabs">
+  <button class="tab active" onclick="showTab('overview', this)">Overview</button>
+  <button class="tab" onclick="showTab('sales', this)">Sales</button>
+  <button class="tab" onclick="showTab('inventory', this)">Inventory</button>
+  <button class="tab" onclick="showTab('cashiers', this)">Cashiers</button>
+</nav>
+
+<!-- Loading spinner -->
+<div id="spinner" class="spinner-wrap" style="display:none">
+  <div class="spinner"></div>
+</div>
+
+<!-- ── OVERVIEW TAB ── -->
+<div id="tab-overview" class="tab-content">
+  <div class="card-grid">
+    <div class="stat-card blue">
+      <div class="card-icon">💰</div>
+      <div class="card-value" id="todaySales">—</div>
+      <div class="card-label">Today's Sales</div>
+    </div>
+    <div class="stat-card green">
+      <div class="card-icon">📈</div>
+      <div class="card-value" id="todayProfit">—</div>
+      <div class="card-label">Today's Profit</div>
+    </div>
+    <div class="stat-card purple">
+      <div class="card-icon">🧾</div>
+      <div class="card-value" id="todayTransactions">—</div>
+      <div class="card-label">Transactions</div>
+    </div>
+    <div class="stat-card teal">
+      <div class="card-icon">📊</div>
+      <div class="card-value" id="avgSaleValue">—</div>
+      <div class="card-label">Avg. Sale Value</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="card-icon">⚠️</div>
+      <div class="card-value" id="lowStockProducts">—</div>
+      <div class="card-label">Low Stock Items</div>
+    </div>
+    <div class="stat-card red">
+      <div class="card-icon">🚫</div>
+      <div class="card-value" id="outOfStockProducts">—</div>
+      <div class="card-label">Out of Stock</div>
+    </div>
+  </div>
+
+  <div class="section-title">Sales Trend (Last 7 Days)</div>
+  <div class="chart-wrap">
+    <canvas id="salesChart"></canvas>
+  </div>
+
+  <div class="section-title">Top Products</div>
+  <div id="topProductsList" class="list-panel">Loading...</div>
+</div>
+
+<!-- ── SALES TAB ── -->
+<div id="tab-sales" class="tab-content" style="display:none">
+  <div class="section-title">Sales Transactions</div>
+  <div id="salesList" class="list-panel">Loading...</div>
+</div>
+
+<!-- ── INVENTORY TAB ── -->
+<div id="tab-inventory" class="tab-content" style="display:none">
+  <div style="display:flex; gap:8px; padding:12px 0;">
+    <input type="text" id="inventorySearch" placeholder="Search products..." class="search-input" oninput="filterInventory()">
+    <select id="inventoryFilter" class="select-input" onchange="filterInventory()">
+      <option value="all">All</option>
+      <option value="LOW_STOCK">Low Stock</option>
+      <option value="OUT_OF_STOCK">Out of Stock</option>
+      <option value="IN_STOCK">In Stock</option>
+    </select>
+  </div>
+  <div id="inventoryList" class="list-panel">Loading...</div>
+</div>
+
+<!-- ── CASHIERS TAB ── -->
+<div id="tab-cashiers" class="tab-content" style="display:none">
+  <div class="section-title">Cashier Performance</div>
+  <div id="cashierList" class="list-panel">Loading...</div>
+</div>
+
+<?!= include('Scripts'); ?>
+
+</body>
+</html>

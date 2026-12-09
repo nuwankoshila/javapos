@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartpos.reports.ReportsController"
+      stylesheets="@../css/smartpos.css"
+      spacing="0">
+
+    <HBox style="-fx-padding:14 20;-fx-background-color:white;-fx-border-color:#DEE2E6;-fx-border-width:0 0 1 0;"
+          spacing="10" alignment="CENTER_LEFT">
+        <Label text="Report Type:" style="-fx-font-weight:bold;-fx-text-fill:#7F8C8D;"/>
+        <ComboBox fx:id="reportType" prefWidth="200"/>
+        <DatePicker fx:id="fromDate" prefWidth="140"/>
+        <DatePicker fx:id="toDate"   prefWidth="140"/>
+        <Button text="Generate" styleClass="btn-primary"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button text="⬇  Export PDF"  styleClass="btn-secondary"/>
+        <Button text="⬇  Export CSV"  styleClass="btn-secondary"/>
+    </HBox>
+
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+        <Tab text="Daily Sales Summary">
+            <TableView fx:id="dailySummaryTable" style="-fx-border-color:transparent;">
+                <columns>
+                    <TableColumn fx:id="colDsDate"    text="Date"           prefWidth="120"/>
+                    <TableColumn fx:id="colDsTxn"     text="Transactions"   prefWidth="110"/>
+                    <TableColumn fx:id="colDsSales"   text="Total Sales"    prefWidth="130"/>
+                    <TableColumn fx:id="colDsDisc"    text="Discounts"      prefWidth="110"/>
+                    <TableColumn fx:id="colDsTax"     text="Tax"            prefWidth="100"/>
+                    <TableColumn fx:id="colDsProfit"  text="Profit"         prefWidth="120"/>
+                    <TableColumn fx:id="colDsAvg"     text="Avg Sale"       prefWidth="110"/>
+                </columns>
+                <placeholder><Label text="Click Generate to load report" style="-fx-text-fill:#BDC3C7;"/></placeholder>
+            </TableView>
+        </Tab>
+        <Tab text="Cashier Performance">
+            <TableView fx:id="cashierTable" style="-fx-border-color:transparent;">
+                <columns>
+                    <TableColumn fx:id="colCashier"    text="Cashier"        prefWidth="180"/>
+                    <TableColumn fx:id="colCtxn"       text="Transactions"   prefWidth="110"/>
+                    <TableColumn fx:id="colCSales"     text="Total Sales"    prefWidth="130"/>
+                    <TableColumn fx:id="colCProfit"    text="Profit"         prefWidth="120"/>
+                    <TableColumn fx:id="colCAvg"       text="Avg Sale"       prefWidth="110"/>
+                </columns>
+                <placeholder><Label text="Click Generate to load report" style="-fx-text-fill:#BDC3C7;"/></placeholder>
+            </TableView>
+        </Tab>
+        <Tab text="Top Products">
+            <TableView fx:id="topProductsTable" style="-fx-border-color:transparent;">
+                <columns>
+                    <TableColumn fx:id="colRank"       text="#"              prefWidth="50"/>
+                    <TableColumn fx:id="colProdName"   text="Product"        prefWidth="220"/>
+                    <TableColumn fx:id="colProdQty"    text="Qty Sold"       prefWidth="110"/>
+                    <TableColumn fx:id="colProdRev"    text="Revenue"        prefWidth="130"/>
+                    <TableColumn fx:id="colProdProfit" text="Profit"         prefWidth="120"/>
+                </columns>
+                <placeholder><Label text="Click Generate to load report" style="-fx-text-fill:#BDC3C7;"/></placeholder>
+            </TableView>
+        </Tab>
+    </TabPane>
+</VBox>

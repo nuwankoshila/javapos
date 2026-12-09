@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartpos.app.SettingsController"
+      stylesheets="@../css/smartpos.css"
+      spacing="0">
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background:transparent;-fx-background-color:transparent;">
+        <VBox spacing="20" style="-fx-padding:24;">
+
+            <!-- Shop Info -->
+            <VBox styleClass="card" spacing="16">
+                <Label text="Shop Information" style="-fx-font-size:16px;-fx-font-weight:bold;-fx-text-fill:#2C3E50;"/>
+                <GridPane hgap="16" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+                    <VBox spacing="4" GridPane.columnIndex="0">
+                        <Label text="SHOP NAME" styleClass="form-label"/>
+                        <TextField fx:id="shopNameField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="1">
+                        <Label text="PHONE" styleClass="form-label"/>
+                        <TextField fx:id="shopPhoneField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="TAX NUMBER" styleClass="form-label"/>
+                        <TextField fx:id="taxNumberField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="CURRENCY SYMBOL" styleClass="form-label"/>
+                        <TextField fx:id="currencySymbolField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                        <Label text="ADDRESS" styleClass="form-label"/>
+                        <TextField fx:id="shopAddressField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnSpan="2" GridPane.rowIndex="3">
+                        <Label text="RECEIPT FOOTER" styleClass="form-label"/>
+                        <TextField fx:id="receiptFooterField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <!-- POS Settings -->
+            <VBox styleClass="card" spacing="16">
+                <Label text="POS Settings" style="-fx-font-size:16px;-fx-font-weight:bold;-fx-text-fill:#2C3E50;"/>
+                <GridPane hgap="16" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33.33"/>
+                        <ColumnConstraints percentWidth="33.33"/>
+                        <ColumnConstraints percentWidth="33.33"/>
+                    </columnConstraints>
+                    <VBox spacing="4" GridPane.columnIndex="0">
+                        <Label text="DEFAULT TAX RATE (%)" styleClass="form-label"/>
+                        <TextField fx:id="taxRateField" text="0" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="1">
+                        <Label text="LOW STOCK THRESHOLD" styleClass="form-label"/>
+                        <TextField fx:id="lowStockThresholdField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="2">
+                        <Label text="SALE NUMBER PREFIX" styleClass="form-label"/>
+                        <TextField fx:id="saleNoPrefixField" text="INV" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <!-- Terminal settings -->
+            <VBox styleClass="card" spacing="16">
+                <Label text="Terminal Settings" style="-fx-font-size:16px;-fx-font-weight:bold;-fx-text-fill:#2C3E50;"/>
+                <GridPane hgap="16" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+                    <VBox spacing="4" GridPane.columnIndex="0">
+                        <Label text="TERMINAL ID" styleClass="form-label"/>
+                        <TextField fx:id="terminalIdField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="1">
+                        <Label text="TERMINAL NAME" styleClass="form-label"/>
+                        <TextField fx:id="terminalNameField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <!-- Database settings -->
+            <VBox styleClass="card" spacing="16">
+                <Label text="Database Settings" style="-fx-font-size:16px;-fx-font-weight:bold;-fx-text-fill:#2C3E50;"/>
+                <GridPane hgap="16" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="10"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="20"/>
+                        <ColumnConstraints percentWidth="20"/>
+                    </columnConstraints>
+                    <VBox spacing="4" GridPane.columnIndex="0">
+                        <Label text="PG HOST" styleClass="form-label"/>
+                        <TextField fx:id="pgHostField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="1">
+                        <Label text="PORT" styleClass="form-label"/>
+                        <TextField fx:id="pgPortField" text="5432" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="2">
+                        <Label text="DATABASE" styleClass="form-label"/>
+                        <TextField fx:id="pgDatabaseField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="3">
+                        <Label text="USER" styleClass="form-label"/>
+                        <TextField fx:id="pgUserField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                    <VBox spacing="4" GridPane.columnIndex="4">
+                        <Label text="PASSWORD" styleClass="form-label"/>
+                        <PasswordField fx:id="pgPasswordField" style="-fx-pref-height:36px;"/>
+                    </VBox>
+                </GridPane>
+                <HBox spacing="10">
+                    <Button text="Test Connection" onAction="#testConnection" styleClass="btn-secondary"/>
+                    <Label fx:id="dbTestLabel" text="" style="-fx-font-size:13px;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Action buttons -->
+            <HBox spacing="12">
+                <Button text="💾  Save All Settings" onAction="#saveSettings" styleClass="btn-primary"/>
+                <Button text="🔄  Reload from File"  onAction="#reloadSettings" styleClass="btn-secondary"/>
+                <Button text="🗄  Backup Database"   onAction="#backupDatabase"  styleClass="btn-secondary"/>
+                <Button text="📥  Restore Database"  onAction="#restoreDatabase" styleClass="btn-secondary"/>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>

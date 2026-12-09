@@ -1,0 +1,556 @@
+/* ================================================================
+   SmartPOS – Professional POS Stylesheet
+   ================================================================ */
+
+/* ── Base ──────────────────────────────────────────────────────── */
+.root {
+    -fx-font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #F0F4F8;
+    -pos-navy:      #1A2340;
+    -pos-blue:      #2980B9;
+    -pos-teal:      #16A085;
+    -pos-green:     #27AE60;
+    -pos-orange:    #E67E22;
+    -pos-red:       #E74C3C;
+    -pos-white:     #FFFFFF;
+    -pos-light:     #F8FAFC;
+    -pos-border:    #DEE2E6;
+    -pos-text:      #2C3E50;
+    -pos-muted:     #7F8C8D;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────────── */
+.sidebar {
+    -fx-background-color: #1A2340;
+    -fx-pref-width: 220px;
+    -fx-min-width: 200px;
+}
+
+.sidebar-logo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 20 16 10 16;
+}
+
+.sidebar-logo-sub {
+    -fx-font-size: 11px;
+    -fx-text-fill: rgba(255,255,255,0.5);
+    -fx-padding: 0 16 20 16;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255,255,255,0.75);
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 20;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+    -fx-graphic-text-gap: 10;
+    -fx-pref-width: 10000;
+    -fx-background-radius: 0;
+}
+
+.nav-button:hover {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-text-fill: white;
+}
+
+.nav-button-active {
+    -fx-background-color: rgba(41,128,185,0.4);
+    -fx-text-fill: white;
+    -fx-border-color: #2980B9;
+    -fx-border-width: 0 0 0 3;
+}
+
+.nav-section-label {
+    -fx-text-fill: rgba(255,255,255,0.35);
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 16 20 4 20;
+    -fx-letter-spacing: 1px;
+}
+
+/* ── Top Bar ───────────────────────────────────────────────────── */
+.top-bar {
+    -fx-background-color: white;
+    -fx-border-color: #DEE2E6;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 20;
+    -fx-pref-height: 56px;
+    -fx-min-height: 56px;
+}
+
+.top-bar-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+}
+
+.sync-status-label {
+    -fx-font-size: 12px;
+    -fx-background-radius: 20;
+    -fx-padding: 4 12;
+    -fx-text-fill: white;
+}
+
+/* ── Cards ─────────────────────────────────────────────────────── */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);
+    -fx-padding: 20;
+}
+
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);
+    -fx-padding: 20;
+    -fx-cursor: hand;
+}
+
+.stat-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 12, 0, 0, 4);
+    -fx-translate-y: -1;
+}
+
+.stat-card-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+}
+
+.stat-card-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7F8C8D;
+    -fx-font-weight: bold;
+}
+
+.stat-card-icon {
+    -fx-font-size: 24px;
+    -fx-background-radius: 10;
+    -fx-padding: 10;
+    -fx-alignment: center;
+}
+
+.card-blue   { -fx-background-color: #EBF5FB; }
+.card-green  { -fx-background-color: #EAFAF1; }
+.card-orange { -fx-background-color: #FEF9E7; }
+.card-red    { -fx-background-color: #FDEDEC; }
+.card-purple { -fx-background-color: #F5EEF8; }
+.card-teal   { -fx-background-color: #E8F8F5; }
+
+/* ── Buttons ───────────────────────────────────────────────────── */
+.btn-primary {
+    -fx-background-color: #2980B9;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 24;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+.btn-primary:hover   { -fx-background-color: #2471A3; }
+.btn-primary:pressed { -fx-background-color: #1F618D; }
+
+.btn-success {
+    -fx-background-color: #27AE60;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 24;
+    -fx-cursor: hand;
+}
+.btn-success:hover   { -fx-background-color: #229954; }
+
+.btn-danger {
+    -fx-background-color: #E74C3C;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 24;
+    -fx-cursor: hand;
+}
+.btn-danger:hover   { -fx-background-color: #CB4335; }
+
+.btn-warning {
+    -fx-background-color: #E67E22;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 24;
+    -fx-cursor: hand;
+}
+
+.btn-secondary {
+    -fx-background-color: #ECF0F1;
+    -fx-text-fill: #2C3E50;
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+    -fx-padding: 10 24;
+    -fx-cursor: hand;
+    -fx-border-color: #DEE2E6;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+.btn-secondary:hover { -fx-background-color: #D5D8DC; }
+
+/* Touch-friendly POS buttons */
+.pos-action-btn {
+    -fx-background-color: #27AE60;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 16 32;
+    -fx-cursor: hand;
+    -fx-pref-height: 60px;
+}
+.pos-action-btn:hover { -fx-background-color: #229954; }
+
+.pos-numpad-btn {
+    -fx-background-color: white;
+    -fx-text-fill: #2C3E50;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-color: #DEE2E6;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-pref-height: 56px;
+    -fx-pref-width: 70px;
+    -fx-cursor: hand;
+}
+.pos-numpad-btn:hover   { -fx-background-color: #EBF5FB; }
+.pos-numpad-btn:pressed { -fx-background-color: #D6EAF8; }
+
+.product-card-btn {
+    -fx-background-color: white;
+    -fx-text-fill: #2C3E50;
+    -fx-font-size: 13px;
+    -fx-background-radius: 10;
+    -fx-border-color: #DEE2E6;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-pref-width: 130px;
+    -fx-pref-height: 110px;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+    -fx-wrap-text: true;
+}
+.product-card-btn:hover {
+    -fx-background-color: #EBF5FB;
+    -fx-border-color: #2980B9;
+    -fx-effect: dropshadow(gaussian, rgba(41,128,185,0.2), 6, 0, 0, 2);
+}
+.product-card-btn:pressed { -fx-background-color: #D6EAF8; }
+
+/* ── Tables ─────────────────────────────────────────────────────── */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+}
+
+.table-view .column-header {
+    -fx-background-color: #F8FAFC;
+    -fx-padding: 10 8;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #DEE2E6;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #7F8C8D;
+    -fx-font-size: 12px;
+}
+
+.table-row-cell { -fx-cell-size: 44px; }
+.table-row-cell:selected { -fx-background-color: #EBF5FB; }
+.table-row-cell:hover    { -fx-background-color: #F8FAFC; }
+
+.table-cell { -fx-padding: 8; -fx-text-fill: #2C3E50; }
+
+/* Stock status cells */
+.stock-ok      { -fx-text-fill: #27AE60; -fx-font-weight: bold; }
+.stock-low     { -fx-text-fill: #E67E22; -fx-font-weight: bold; }
+.stock-out     { -fx-text-fill: #E74C3C; -fx-font-weight: bold; }
+
+/* ── Forms & Inputs ─────────────────────────────────────────────── */
+.text-field, .text-area, .combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #DEE2E6;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+    -fx-font-size: 14px;
+}
+
+.text-field:focused, .text-area:focused,
+.combo-box:focused, .date-picker:focused {
+    -fx-border-color: #2980B9;
+    -fx-effect: dropshadow(gaussian, rgba(41,128,185,0.2), 4, 0, 0, 1);
+}
+
+.form-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7F8C8D;
+}
+
+.search-field {
+    -fx-background-color: white;
+    -fx-border-color: #DEE2E6;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 8 16;
+    -fx-font-size: 14px;
+    -fx-pref-height: 40px;
+}
+
+/* ── Login Screen ───────────────────────────────────────────────── */
+.login-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 20, 0, 0, 4);
+    -fx-padding: 48;
+    -fx-max-width: 400;
+}
+
+.login-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1A2340;
+}
+
+.login-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7F8C8D;
+}
+
+/* ── Badges & Chips ─────────────────────────────────────────────── */
+.badge-green  { -fx-background-color: #EAFAF1; -fx-text-fill: #1E8449; -fx-background-radius: 20; -fx-padding: 2 10; -fx-font-size: 11px; -fx-font-weight: bold; }
+.badge-orange { -fx-background-color: #FEF9E7; -fx-text-fill: #B7770D; -fx-background-radius: 20; -fx-padding: 2 10; -fx-font-size: 11px; -fx-font-weight: bold; }
+.badge-red    { -fx-background-color: #FDEDEC; -fx-text-fill: #922B21; -fx-background-radius: 20; -fx-padding: 2 10; -fx-font-size: 11px; -fx-font-weight: bold; }
+.badge-blue   { -fx-background-color: #EBF5FB; -fx-text-fill: #1A5276; -fx-background-radius: 20; -fx-padding: 2 10; -fx-font-size: 11px; -fx-font-weight: bold; }
+
+/* ── POS Cart ───────────────────────────────────────────────────── */
+.cart-panel {
+    -fx-background-color: white;
+    -fx-border-color: #DEE2E6;
+    -fx-border-width: 0 1 0 0;
+}
+
+.cart-item-row {
+    -fx-background-color: white;
+    -fx-padding: 8;
+    -fx-border-color: #F0F4F8;
+    -fx-border-width: 0 0 1 0;
+}
+
+.cart-total-panel {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #DEE2E6;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 16;
+}
+
+.total-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+}
+
+.total-amount {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2980B9;
+}
+
+/* ── Scrollbars ─────────────────────────────────────────────────── */
+.scroll-bar:horizontal .thumb,
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #BDC3C7;
+    -fx-background-radius: 4;
+}
+.scroll-bar:horizontal .thumb:hover,
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #95A5A6;
+}
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .track { -fx-background-color: transparent; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-pref-width: 0; -fx-pref-height: 0;
+}
+
+/* ── Category Buttons ───────────────────────────────────────────── */
+.category-btn {
+    -fx-background-color: white;
+    -fx-text-fill: #2C3E50;
+    -fx-font-size: 13px;
+    -fx-background-radius: 20;
+    -fx-border-color: #DEE2E6;
+    -fx-border-radius: 20;
+    -fx-border-width: 1;
+    -fx-padding: 6 16;
+    -fx-cursor: hand;
+}
+.category-btn:hover   { -fx-background-color: #EBF5FB; -fx-border-color: #2980B9; }
+.category-btn-active  { -fx-background-color: #2980B9; -fx-text-fill: white; -fx-border-color: #2980B9; }
+
+/* ── Separators ─────────────────────────────────────────────────── */
+.separator { -fx-background-color: #DEE2E6; }
+
+/* ── Alerts / Dialogs ───────────────────────────────────────────── */
+.dialog-pane {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+}
+.dialog-pane .header-panel {
+    -fx-background-color: white;
+}
+
+/* ── Stock status colors for inventory table ─────────────────────── */
+.low-stock-row { -fx-background-color: #FEF9E7; }
+.out-stock-row { -fx-background-color: #FDEDEC; }
+
+/* ── Tabs ───────────────────────────────────────────────────────── */
+.tab-pane .tab-header-area .tab {
+    -fx-background-color: #F0F4F8;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 8 16;
+}
+.tab-pane .tab-header-area .tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: #2980B9 transparent transparent transparent;
+    -fx-border-width: 2 0 0 0;
+}
+
+/* ── Progress / Loading ──────────────────────────────────────────── */
+.progress-bar .bar { -fx-background-color: #2980B9; -fx-background-radius: 4; }
+.progress-bar .track { -fx-background-color: #DEE2E6; -fx-background-radius: 4; }
+
+/* ── Notification area ───────────────────────────────────────────── */
+.notification-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 12, 0, 0, 4);
+    -fx-padding: 12 16;
+}
+
+/* ── POS Dual-Mode improvements ─────────────────────────── */
+.pos-mode-active {
+    -fx-background-color: #2980B9;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.pos-mode-inactive {
+    -fx-background-color: #ECF0F1;
+    -fx-text-fill: #2C3E50;
+}
+
+/* Scanner status */
+.scanner-ready   { -fx-text-fill: #27AE60; }
+.scanner-active  { -fx-text-fill: #2980B9; }
+.scanner-error   { -fx-text-fill: #E74C3C; }
+
+/* Manual entry highlight */
+.manual-code-field {
+    -fx-border-color: #E67E22;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+/* Calculator dark theme */
+.calc-panel {
+    -fx-background-color: #1A2340;
+}
+.calc-display {
+    -fx-background-color: #0F1927;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12;
+}
+.calc-display-number {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.calc-btn-num {
+    -fx-background-color: #34495E;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.calc-btn-num:hover { -fx-background-color: #3D566E; }
+.calc-btn-op {
+    -fx-background-color: #E67E22;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.calc-btn-eq {
+    -fx-background-color: #27AE60;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.calc-btn-fn {
+    -fx-background-color: #2C3E50;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+/* Print dialog */
+.print-dialog-header {
+    -fx-background-color: #1A2340;
+    -fx-padding: 14 20;
+}
+.print-preview-box {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 6, 0, 0, 2);
+}
+.print-section-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7F8C8D;
+}
+
+/* Cart item barcode label */
+.cart-barcode-label {
+    -fx-font-family: 'Courier New';
+    -fx-font-size: 9px;
+    -fx-text-fill: #BDC3C7;
+}
+.cart-no-barcode-label {
+    -fx-font-size: 9px;
+    -fx-text-fill: #E67E22;
+    -fx-font-style: italic;
+}
+
+/* Search results list */
+.search-results-row {
+    -fx-padding: 8 12;
+    -fx-border-color: #F0F4F8;
+    -fx-border-width: 0 0 1 0;
+}
+.search-results-row:hover {
+    -fx-background-color: #EBF5FB;
+}
