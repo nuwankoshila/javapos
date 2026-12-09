@@ -5,6 +5,7 @@ import com.smartpos.models.Models.Category;
 import com.smartpos.models.Models.Product;
 import com.smartpos.repositories.CategoryRepository;
 import com.smartpos.repositories.ProductRepository;
+import com.smartpos.security.SessionManager;
 import com.smartpos.utilities.AppConfig;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -212,12 +213,15 @@ public class ProductsController implements Initializable {
         dialog.setContentText("Quantity change (positive=add, negative=remove):");
         dialog.showAndWait().ifPresent(val -> {
             try {
-                java.math.BigDecimal qty = new java.math.BigDecimal(val);
-                // TODO: Call stock adjustment service
+                java.math.BigDecimal qty = new java.math.BigDecimal(val.trim());
+                var user = SessionManager.getInstance().getCurrentUser();
+                productRepo.adjustStock(product.getId(), qty, user != null ? user.getId() : null);
                 AppAlerts.info("Stock adjusted by " + qty + " for " + product.getName());
                 loadData();
-            } catch (Exception e) {
+            } catch (NumberFormatException e) {
                 AppAlerts.error("Invalid quantity: " + val);
+            } catch (Exception e) {
+                AppAlerts.error("Could not adjust stock: " + e.getMessage());
             }
         });
     }

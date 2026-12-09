@@ -268,10 +268,14 @@ public class InventoryController implements Initializable {
         d.showAndWait().ifPresent(val -> {
             try {
                 BigDecimal adj = new BigDecimal(val);
+                var user = SessionManager.getInstance().getCurrentUser();
+                productRepo.adjustStock(p.getId(), adj, user != null ? user.getId() : null);
                 AppAlerts.info("Adjusted " + p.getName() + " by " + adj);
                 loadData();
-            } catch (Exception e) {
+            } catch (NumberFormatException e) {
                 AppAlerts.error("Invalid value.");
+            } catch (Exception e) {
+                AppAlerts.error("Could not adjust stock: " + e.getMessage());
             }
         });
     }

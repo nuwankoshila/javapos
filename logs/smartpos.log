@@ -1,19 +1,36 @@
-2026-12-07 08:45:44.843 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
-2026-12-07 08:45:44.921 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: I:\POSsystem\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
-2026-12-07 08:45:46.798 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
-2026-12-07 08:45:47.856 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
-2026-12-07 08:45:47.870 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
-2026-12-07 08:45:47.870 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
-2026-12-07 08:45:48.207 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
-2026-12-07 08:45:48.754 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
-2026-12-07 08:45:48.754 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
-2026-12-07 08:45:52.770 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
-2026-12-07 08:46:09.793 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
-2026-12-07 08:46:12.318 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager started (interval: 300s)
-2026-12-07 08:46:18.406 [JavaFX Application Thread] INFO  c.smartpos.hardware.BarcodeScanner - Global barcode scanner interceptor installed on scene
-2026-12-07 08:48:06.790 [JavaFX Application Thread] INFO  c.smartpos.utilities.BarcodeService - Auto-generated barcode 2004589783826 for product cdcd15d3-9665-4fea-99d1-b0367f9a6b75
-2026-12-07 08:52:03.526 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
-2026-12-07 08:52:03.533 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
-2026-12-07 08:52:03.536 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session ended: admin
-2026-12-07 08:52:03.608 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
-2026-12-07 08:52:03.608 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-09 17:10:40.486 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-09 17:10:40.520 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: C:\Users\Amma\Documents\sali\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-09 17:10:42.338 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-09 17:10:42.962 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-09 17:10:42.964 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-09 17:10:42.964 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-09 17:10:43.161 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-09 17:10:43.379 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-09 17:10:43.390 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-09 17:10:45.541 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-09 17:12:25.591 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
+2026-12-09 17:12:27.636 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager started (interval: 300s)
+2026-12-09 17:12:36.576 [JavaFX Application Thread] INFO  c.smartpos.hardware.BarcodeScanner - Global barcode scanner interceptor installed on scene
+2026-12-09 17:15:05.840 [JavaFX Application Thread] INFO  c.smartpos.utilities.BarcodeService - Auto-generated barcode 2007362593209 for product c6aa8c36-0e83-4488-8c5a-83378aeab093
+2026-12-09 17:29:10.121 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - SmartPOS shutting down...
+2026-12-09 17:29:10.125 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager stopped
+2026-12-09 17:29:10.129 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session ended: admin
+2026-12-09 17:29:10.259 [JavaFX Application Thread] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connection pool closed
+2026-12-09 17:29:10.259 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Shutdown complete.
+2026-12-09 17:30:21.218 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - === SmartPOS v1.0.0 Starting ===
+2026-12-09 17:30:21.223 [JavaFX-Launcher] INFO  com.smartpos.utilities.AppConfig - Loaded external config: C:\Users\Amma\Documents\sali\SmartPOS-v1.2-Final\SmartPOSv12\config\application.properties
+2026-12-09 17:30:22.618 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - PostgreSQL connected: localhost:5432/smartpos_v12
+2026-12-09 17:30:23.345 [JavaFX-Launcher] INFO  c.s.database.SQLiteSchemaManager - SQLite schema verified/created
+2026-12-09 17:30:23.347 [JavaFX-Launcher] INFO  c.smartpos.database.DatabaseManager - SQLite initialized: data/smartpos_v12_offline.db
+2026-12-09 17:30:23.348 [JavaFX-Launcher] INFO  com.smartpos.app.MainApp - Database initialized successfully
+2026-12-09 17:30:23.494 [JavaFX Application Thread] WARN  com.smartpos.app.MainApp - Could not load application icon
+2026-12-09 17:30:23.728 [JavaFX Application Thread] INFO  c.smartpos.security.LicenseManager - License status: TRIAL_ACTIVE (Trial Version)
+2026-12-09 17:30:23.728 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - License status: TRIAL_ACTIVE
+2026-12-09 17:30:27.126 [JavaFX Application Thread] INFO  com.smartpos.app.MainApp - Application started. License: TRIAL_ACTIVE
+2026-12-09 17:30:52.223 [JavaFX Application Thread] INFO  c.smartpos.security.SessionManager - Session started: admin (ADMIN) at TERMINAL-01
+2026-12-09 17:30:53.953 [JavaFX Application Thread] INFO  c.s.synchronization.SyncManager - SyncManager started (interval: 300s)
+2026-12-09 17:32:49.079 [JavaFX Application Thread] INFO  c.smartpos.hardware.BarcodeScanner - Global barcode scanner interceptor installed on scene
+2026-12-09 17:33:09.690 [Thread-16] INFO  c.s.repositories.SaleRepository - Sale completed: INV-001009 total=0
+2026-12-09 17:33:40.377 [Thread-17] INFO  com.smartpos.utilities.PrintService - Receipt PDF saved: C:\Users\Amma/SmartPOS_PDFs\Receipt_INV-001009_20261209_173339.pdf
+2026-12-09 17:34:10.459 [Thread-19] INFO  c.s.repositories.SaleRepository - Sale completed: INV-001010 total=0
+2026-12-09 17:34:23.315 [Thread-20] INFO  com.smartpos.utilities.PrintService - Receipt PDF saved: C:\Users\Amma/SmartPOS_PDFs\Receipt_INV-001010_20261209_173423.pdf
